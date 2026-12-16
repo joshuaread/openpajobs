@@ -73,7 +73,13 @@ function slotHtml({ slot, kind, sp, now, openText }) {
   return `<aside${attrs} aria-label="Sponsor">${inner}</aside>`;
 }
 
+/** ClaimHive house ad (Option A, approved by Josh Dec 16, 2026) shown in the homepage sponsor slot while it is unsold. */
+export const CLAIMHIVE_HOME_AD = `<a class="ch-ad ch-banner" href="https://claimhive.app/?utm_source=openpajobs&amp;utm_medium=header-ad" rel="sponsored noopener" target="_blank" aria-label="Advertisement: ClaimHive"><span class="ch-logo"><img src="/logos/claim-hive-horizontal.svg" alt="ClaimHive" width="122" height="30" /><span class="ch-kicker">Advertisement</span></span><span class="ch-copy"><span class="ch-title" style="display:block">New to public adjusting? ClaimHive is your PA mentor.</span><span class="ch-body" style="display:block">It walks you step by step through each claim, so you always know what comes next. Run more claims, with more efficiency and expertise.</span></span><span class="btn btn-primary btn-sm ch-cta">See how it works</span></a>`;
+
 export function renderSlot(id, sponsors, now) {
+  // The build rewrites everything between the site-home markers on every run, so the ad lives here to survive rebuilds.
+  // A live site sponsor (sponsors.json "site") takes the slot back.
+  if (id === "site-home" && !isSponsorLive(sponsors.site, now)) return CLAIMHIVE_HOME_AD;
   if (id === "site-home" || id === "site-footer")
     return slotHtml({ slot: id === "site-home" ? "site_home" : "site_footer", kind: id === "site-home" ? "home" : "footer",
       sp: sponsors.site, now, openText: `Your company here: founding sponsor spot, $${SITE_PRICE}/mo` });

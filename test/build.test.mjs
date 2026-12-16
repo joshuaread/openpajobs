@@ -268,7 +268,10 @@ test("sponsor slots: unsold by default, filled from sponsors.json, windows and b
   for (const rel of ["index.html", "become-a-public-adjuster.html", "remote.html", "locations/fl.html", "locations/tx.html", "jobs/rockwall-austin.html"]) {
     assert.match(read(rel), /data-sponsor-slot="site_footer"[\s\S]*?href="\/sponsor\.html">Your company here: founding sponsor spot, \$99\/mo/, rel);
   }
-  assert.match(read("index.html"), /data-sponsor-slot="site_home"/);
+  // Homepage sponsor slot shows the ClaimHive house ad while unsold (Josh, Dec 16, 2026); footer slot unchanged.
+  assert.match(read("index.html"), /<!--SPONSOR:site-home:START--><a class="ch-ad ch-banner" href="https:\/\/claimhive\.app\/\?utm_source=openpajobs&amp;utm_medium=header-ad"/);
+  assert.doesNotMatch(read("index.html"), /data-sponsor-slot="site_home"/);
+  assert.doesNotMatch(read("jobs/rockwall-austin.html"), /ch-banner/);
   assert.match(read("remote.html"), /data-sponsor-slot="page_remote"[\s\S]*?\$49\/mo/);
   assert.match(read("sponsor.html"), /<!--STAT:listings-->\d+<!--\/STAT-->/);
   assert.match(read("sitemap.xml"), /openpajobs\.com\/sponsor\.html/);
@@ -285,6 +288,8 @@ test("sponsor slots: unsold by default, filled from sponsors.json, windows and b
   const idx = read("index.html");
   assert.match(idx, /<a class="sponsor-link" href="https:\/\/acme\.example\/" rel="sponsored noopener" target="_blank" data-sponsor="Acme Estimating">/);
   assert.match(idx, /class="sponsor-open" href="\/sponsor\.html" hidden>/);
+  assert.match(idx, /data-sponsor-slot="site_home"/); // a live site sponsor replaces the ClaimHive ad
+  assert.doesNotMatch(idx, /ch-banner/);
   assert.match(read("jobs/rockwall-austin.html"), /data-sponsor="Acme Estimating"/);
   assert.match(read("become-a-public-adjuster.html"), /data-sponsor-start="2026-11-01" aria-label="Sponsor"><span class="sponsor-label">[^<]*<\/span><span class="sponsor-body" hidden>/);
   assert.doesNotMatch(read("remote.html"), /Old Co/);
