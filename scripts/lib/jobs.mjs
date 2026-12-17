@@ -8,10 +8,17 @@ export const GA_SNIPPET =
   `<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>` +
   `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>`;
 export const CACHE = "20261025c";
-export const JS_VERSION = "20261025c";
+export const JS_VERSION = "20261217a";
 export const DEFAULT_VALID_DAYS = 30;
 export const FEATURE_URL = "https://buy.stripe.com/7sY4gA1gg3X70W24PLd3i02";
 export const FEATURE_LABEL = "Feature your listing — $49 for 30 days";
+
+// Listing pages pass their id to Stripe as client_reference_id, so a paid Featured order names its listing.
+// Stripe accepts only letters, digits, "-" and "_" (max 200 chars); any other id falls back to the plain link.
+export function featureUrlForJob(id) {
+  const s = String(id ?? "");
+  return /^[A-Za-z0-9_-]{1,200}$/.test(s) ? `${FEATURE_URL}?client_reference_id=${encodeURIComponent(s)}` : FEATURE_URL;
+}
 
 // ---------- helpers ----------
 // Same as Python html.escape(s, quote=True)
@@ -344,7 +351,7 @@ export function renderJobPage(job, activeJobs, now = new Date()) {
   const applyBar = `<div class="job-apply-bar"><a class="btn btn-primary" href="${esc(href)}"${extra}>${esc(label)}</a><a class="btn btn-ghost" href="/#jobs">All jobs</a></div>`;
   const featureCta =
     `<aside class="feature-cta" aria-label="Feature this listing"><p class="feature-cta-text">Hiring for this role? Pin it to the top of the board with a Featured badge.</p>` +
-    `<a class="btn btn-primary" href="${FEATURE_URL}" target="_blank" rel="noopener noreferrer">${esc(FEATURE_LABEL)}</a></aside>`;
+    `<a class="btn btn-primary" href="${esc(featureUrlForJob(jid))}" target="_blank" rel="noopener noreferrer">${esc(FEATURE_LABEL)}</a></aside>`;
   const moreHtml = relatedJobs(job, activeJobs)
     .map((m) => `<li><a href="/jobs/${esc(m.id)}.html"><strong>${esc(m.title)}</strong></a><span class="job-more-meta">${esc(m.company)} · ${esc(m.location)}</span></li>`)
     .join("");

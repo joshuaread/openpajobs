@@ -82,7 +82,8 @@ Events are sent from `main.js` through `gtag("event", …)` (no-op if gtag is bl
 | `featured_click` | click on any "Feature your listing" (Stripe) button | job params on listing pages; none elsewhere |
 | `post_job_submit` | Web3Forms accepts the post-a-job form | `company` (firm), `state`/`remote` parsed from the location field |
 | `alert_signup` | Web3Forms accepts the alerts form | none (no email or state is sent to GA) |
-| `featured_purchase` | `thanks-featured.html` loads (once per browser session) | `value` 49, `currency` USD |
+| `featured_purchase` | `thanks-featured.html` loads with a Stripe checkout `?session_id=cs_...` (once per session id) | `value` 49, `currency` USD, `transaction_id` |
+| `featured_thanks_view` | `thanks-featured.html` loads without a Stripe `session_id` (bare visit or reload) | none |
 
 Job pages carry the params as `data-job-id/-company/-state/-remote/-featured` on `<section class="job-page">`
 (state/remote come from `parseLocation`; `featured` is also re-checked client-side against the badge's expiry).
@@ -90,7 +91,7 @@ Cards on the board link straight to the detail page, so a card "view" is the `li
 
 **Manual step in Stripe:** `featured_purchase` only fires if the Featured payment link redirects to
 `https://openpajobs.com/thanks-featured.html` after payment (Stripe Dashboard → Payment Links → the $49 link → After payment →
-"Don't show confirmation page" → redirect to that URL). The page is `noindex` and not in the sitemap. In GA4, mark the
+"Don't show confirmation page" → redirect to that URL). Since Dec 17, 2026 it counts as a purchase only if that redirect URL also carries `session_id={CHECKOUT_SESSION_ID}`; without it, the visit is counted as `featured_thanks_view`. The page is `noindex` and not in the sitemap. In GA4, mark the
 events you care about as key events and register the params (`job_id`, `company`, `state`, `remote`, `featured`) as custom
 dimensions to report on them. Disclosure lives in `privacy.html`.
 

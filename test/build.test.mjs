@@ -206,8 +206,29 @@ test("every listing page has the Feature button (new tab); JSON-LD stays valid a
   for (const f of fs.readdirSync(path.join(dir2, "jobs")).filter((f) => f.endsWith(".html"))) {
     const h = fs.readFileSync(path.join(dir2, "jobs", f), "utf8");
     if (h.includes('http-equiv="refresh"')) continue;
-    assert.ok(h.includes(`href="${FEATURE_URL}" target="_blank" rel="noopener noreferrer">${FEATURE_LABEL}</a>`), f);
+    const id = f.replace(/\.html$/, "");
+    assert.ok(h.includes(`href="${FEATURE_URL}?client_reference_id=${id}" target="_blank" rel="noopener noreferrer">${FEATURE_LABEL}</a>`), f);
     assert.doesNotMatch(h, /coming later|may come later/i, f);
+  }
+});
+
+test("Featured link: listing id goes to Stripe as client_reference_id; ids Stripe would reject fall back to the plain link", async () => {
+  const { featureUrlForJob } = await import("../scripts/lib/jobs.mjs");
+  assert.equal(featureUrlForJob("coastal-ctg"), `${FEATURE_URL}?client_reference_id=coastal-ctg`);
+  assert.equal(featureUrlForJob("A_b-9"), `${FEATURE_URL}?client_reference_id=A_b-9`);
+  for (const bad of ["a b", "a&b", "a=b", "x".repeat(201), "", null]) assert.equal(featureUrlForJob(bad), FEATURE_URL, String(bad));
+  const dir = featuredSandbox({});
+  build({ root: dir, now: NOW, log: quiet });
+  const active = JSON.parse(fs.readFileSync(path.join(dir, "jobs.active.json"), "utf8"));
+  for (const j of active) {
+    assert.match(j.id, /^[A-Za-z0-9_-]{1,200}$/, j.id);
+    assert.ok(page(dir, j.id).includes(`client_reference_id=${j.id}"`), j.id);
+  }
+  // A second build (the daily rebuild) keeps the parameterized links.
+  build({ root: dir, now: NOW, log: quiet });
+  assert.ok(page(dir, "coastal-ctg").includes(`href="${FEATURE_URL}?client_reference_id=coastal-ctg"`));
+  for (const f of ["post.html", "pricing.html", "for-employers.html"]) {
+    assert.ok(!fs.readFileSync(path.join(dir, f), "utf8").includes("client_reference_id"), f);
   }
 });
 
@@ -257,6 +278,14 @@ test("thanks-featured.html exists, is noindex, fires featured_purchase and stays
   assert.match(fs.readFileSync(path.join(ROOT, "privacy.html"), "utf8"), /Google Analytics/);
 });
 
+test("main.js: featured_purchase fires only with a Stripe session_id, once per session id; bare visits fire featured_thanks_view", () => {
+  const js = fs.readFileSync(path.join(ROOT, "main.js"), "utf8");
+  assert.match(js, /get\("session_id"\)/);
+  assert.match(js, /\/\^cs_\[A-Za-z0-9_\]\+\$\/\.test\(csid\)/);
+  assert.match(js, /track\("featured_thanks_view"\)/);
+  assert.doesNotMatch(js, /sessionStorage\.getItem\("opj-featured-purchase"\)/);
+});
+
 test("validThrough defaults to posted + 30 days when the record has none", () => {
   assert.equal(resolveValidThrough({ posted: "2026-10-01" }).value, "2026-10-31T23:59:59Z");
 });
@@ -275,6 +304,8 @@ test("sponsor slots: unsold by default, filled from sponsors.json, windows and b
   assert.match(read("remote.html"), /data-sponsor-slot="page_remote"[\s\S]*?\$49\/mo/);
   assert.match(read("sponsor.html"), /<!--STAT:listings-->\d+<!--\/STAT-->/);
   assert.match(read("sitemap.xml"), /openpajobs\.com\/sponsor\.html/);
+  // sponsor.html says what is in the homepage slot today (ClaimHive house ad while the site slot is unsold).
+  assert.match(read("sponsor.html"), /<!--SITE-SLOT-NOTE:START--><p>The founding site sponsor spot is open\. Until a sponsor buys it, the homepage slot shows an ad for ClaimHive/);
 
   fs.writeFileSync(path.join(dir, "sponsors.json"), JSON.stringify({
     site: { name: "Acme Estimating", url: "https://acme.example/", logo: "/logos/acme.png", start: "2026-10-01", end: null },
@@ -296,6 +327,11 @@ test("sponsor slots: unsold by default, filled from sponsors.json, windows and b
   assert.doesNotMatch(read("locations/fl.html"), /Bad Co/);
   assert.ok(r.sponsorProblems.florida.length);
   assert.match(read("sponsor.html"), /Taken \(Acme Estimating\)/);
+  assert.match(read("sponsor.html"), /The founding site sponsor spot is taken by Acme Estimating\./);
+  assert.doesNotMatch(read("sponsor.html"), /shows an ad for ClaimHive/);
+  // Second build keeps the note (daily rebuild does not wipe it).
+  build({ root: dir, now: NOW, log: quiet });
+  assert.match(read("sponsor.html"), /taken by Acme Estimating/);
 });
 
 test("home Location filter: options from active listings (Remote first, states A–Z, counts) and job locs in the feed", () => {

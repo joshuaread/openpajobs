@@ -553,13 +553,23 @@
     }).catch(function () {});
   }
   if (document.querySelector("[data-job-id]")) track("listing_view", pageJobParams());
+  // thanks-featured.html: count a purchase only when Stripe sent the buyer back with its checkout session id
+  // (?session_id=cs_...), once per session id. Any other visit to the page is a plain view, not a purchase.
   if (document.querySelector('[data-ga-event="featured_purchase"]')) {
-    var sent = false;
+    var csid = "";
     try {
-      sent = sessionStorage.getItem("opj-featured-purchase") === "1";
-      if (!sent) sessionStorage.setItem("opj-featured-purchase", "1");
+      csid = new URLSearchParams(location.search).get("session_id") || "";
     } catch (e) {}
-    if (!sent) track("featured_purchase", { value: 49, currency: "USD" });
+    if (/^cs_[A-Za-z0-9_]+$/.test(csid)) {
+      var sent = false;
+      try {
+        sent = sessionStorage.getItem("opj-featured-purchase:" + csid) === "1";
+        if (!sent) sessionStorage.setItem("opj-featured-purchase:" + csid, "1");
+      } catch (e) {}
+      if (!sent) track("featured_purchase", { value: 49, currency: "USD", transaction_id: csid });
+    } else {
+      track("featured_thanks_view");
+    }
   }
   loadJobs();
 })();

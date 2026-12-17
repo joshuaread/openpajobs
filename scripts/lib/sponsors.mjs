@@ -120,5 +120,13 @@ export function injectSponsorPage(html, stats, sponsors, now, today) {
     })];
   const table = `<table class="sponsor-table"><thead><tr><th scope="col">Slot</th><th scope="col">Price</th><th scope="col">Status</th></tr></thead><tbody>` +
     rows.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join("") + `</tbody></table>`;
-  return out.replace(/<!--SLOTS:START-->[\s\S]*?<!--SLOTS:END-->/, `<!--SLOTS:START-->${table}<!--SLOTS:END-->`);
+  out = out.replace(/<!--SLOTS:START-->[\s\S]*?<!--SLOTS:END-->/, `<!--SLOTS:START-->${table}<!--SLOTS:END-->`);
+  // Homepage slot note: says what is in the slot today, so the page stays true before and after the site slot sells.
+  // While unsold the slot shows the ClaimHive house ad (renderSlot); a live site sponsor takes the slot back.
+  const siteSold = isSponsorLive(sponsors.site, now);
+  const note = siteSold
+    ? `<p>The founding site sponsor spot is taken by ${esc(sponsors.site.name)}. Their sponsor shows on the homepage and in the footer of every page.</p>`
+    : `<p>The founding site sponsor spot is open. Until a sponsor buys it, the homepage slot shows an ad for ClaimHive, and the footer of every page shows the “Your company here” link to this page. When a sponsor buys the spot, their sponsor replaces the ClaimHive ad on the homepage and appears in the footer of every page.</p>`;
+  return out.replace(/<!--SITE-SLOT-NOTE:START-->[\s\S]*?<!--SITE-SLOT-NOTE:END-->/,
+    `<!--SITE-SLOT-NOTE:START-->${note}<!--SITE-SLOT-NOTE:END-->`);
 }
