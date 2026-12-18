@@ -2011,7 +2011,7 @@
       "Reps do virtual or in-person walk-throughs to spot covered damage, explain policies, look after clients, and complete claim paperwork. Applicants are accepted from most states; the posting excludes Alaska, Alabama, Arkansas, and Florida.",
       "No public adjusting experience is needed, and all training is provided. After applying, candidates get a link to book an information interview."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2026-12-17"
   },
   {
     "id": "tiger-adjusters-public-adjuster-dayton-oh",
@@ -2490,7 +2490,7 @@
       "Claims reps inspect homes for damage that may be covered, review and explain insurance policies to homeowners, and complete claim paperwork. Training and mentorship are provided.",
       "Part-time or full-time with a flexible schedule, worked remotely or in person. No pay figures are posted. Apply on Greenhouse."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2026-12-17"
   },
   {
     "id": "metro-claims-writer-598753-pueblo-co",
@@ -4292,7 +4292,7 @@
       "The posting describes helping homeowners pursue the insurance settlement they are entitled to, with training and ongoing support provided by the firm. Compensation details are in the posting.",
       "Apply through the original Greenhouse posting."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2026-12-17"
   },
   {
     "id": "metro-4486135009-new-jersey",
@@ -4778,7 +4778,7 @@
       "Duties listed include virtual or in-person property inspections to identify damage that insurance may cover, reviewing insurance policies, client service and claim paperwork. Schedule is flexible.",
       "Commission only, stated range $35,000 to $150,000 a year. Apply through the original Greenhouse posting."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2026-12-17"
   },
   {
     "id": "metro-4482540009",
@@ -4850,7 +4850,7 @@
       "Duties listed include virtual or in-person property inspections to identify damage that insurance may cover, reviewing insurance policies, client service and claim paperwork. Schedule is flexible.",
       "Pay not listed. Apply through the original Greenhouse posting."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2026-12-17"
   },
   {
     "id": "metro-4510557009",
@@ -5025,9 +5025,9 @@
       "full-time",
       "healthcare"
     ],
-    "url": "https://www.mlaclaims.com/forensic-accountant-/-business-interruption-specialist",
-    "applyUrl": "https://www.mlaclaims.com/forensic-accountant-/-business-interruption-specialist",
-    "sourceUrl": "https://www.mlaclaims.com/forensic-accountant-/-business-interruption-specialist",
+    "url": "https://www.mlaclaims.com/forensic-accountant-business-interruption-specialist",
+    "applyUrl": "https://www.mlaclaims.com/forensic-accountant-business-interruption-specialist",
+    "sourceUrl": "https://www.mlaclaims.com/forensic-accountant-business-interruption-specialist",
     "blurb": "Full-time CPA role handling business interruption claims at a suburban Philadelphia public adjusting firm.",
     "description": [
       "MLA Claims, headquartered in Lafayette Hill, Pennsylvania, says it is hiring immediately for a business interruption specialist / forensic accountant. The role is full-time.",
@@ -5499,5 +5499,29 @@
       "It asks for 2 years of experience in the property insurance field or a related area and a Texas public adjuster license. Pay is not listed. Apply online from the posting."
     ],
     "validThrough": "2027-01-16"
+  },
+  {
+    "id": "island-claims-desk-adjuster-hawaii",
+    "title": "Desk Adjuster – Hawaiʻi",
+    "company": "Island Claims",
+    "location": "Hawaiʻi (Maui-based, all islands)",
+    "type": "Desk Adjuster",
+    "posted": "2026-12-18",
+    "tags": [
+      "hawaii",
+      "desk",
+      "policy-review",
+      "negotiation"
+    ],
+    "url": "https://island.claims/join/",
+    "applyUrl": "https://island.claims/join/",
+    "sourceUrl": "https://island.claims/join/",
+    "blurb": "Desk adjuster role at a Maui-based public adjusting firm: policy review, claim presentation and negotiation with carriers.",
+    "description": [
+      "Island Claims, a Maui-headquartered Hawaiʻi public adjusting firm, lists a Desk Adjuster role under Open roles on its Join Our Team page.",
+      "The page describes the role as turning field documentation into results by reviewing policies, building the claim and negotiating fair settlements, including policy and coverage review and claim presentation and negotiation with carriers. It says no license is needed. Pay is not listed.",
+      "Apply through the short form on the firm’s page."
+    ],
+    "validThrough": "2027-01-17"
   }
 ]
