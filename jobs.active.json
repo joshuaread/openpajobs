@@ -23,6 +23,7 @@
     "employmentType": "OTHER",
     "companyUrl": "https://metropublicadjustment.com/",
     "url": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4420018009",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "MD",
       "NJ",
@@ -55,6 +56,7 @@
     "employmentType": "OTHER",
     "companyUrl": "https://metropublicadjustment.com/",
     "url": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4411631009",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -83,7 +85,8 @@
     "employmentType": "OTHER",
     "companyUrl": "https://noblepagroup.com/",
     "url": "https://noblepagroup.com/about/careers/",
-    "jsonld": false
+    "jsonld": false,
+    "logo": "/logos/companies/noble-public-adjusting-group.png"
   },
   {
     "id": "noble-estimator-1099",
@@ -110,6 +113,7 @@
     "companyUrl": "https://noblepagroup.com/",
     "url": "https://noblepagroup.com/about/careers/",
     "jsonld": false,
+    "logo": "/logos/companies/noble-public-adjusting-group.png",
     "locs": [
       "remote"
     ]
@@ -140,6 +144,7 @@
     "companyUrl": "https://avalopublicadjuster.com/",
     "url": "https://avalopublicadjuster.com/hiring",
     "jsonld": false,
+    "logo": "/logos/companies/avalo-public-adjuster.png",
     "locs": [
       "FL"
     ]
@@ -169,6 +174,7 @@
     "companyUrl": "https://floridastatepa.com/",
     "url": "https://floridastatepa.com/join-the-team",
     "jsonld": false,
+    "logo": "/logos/companies/florida-state-public-adjusters-inc.png",
     "locs": [
       "FL"
     ]
@@ -197,6 +203,7 @@
     "employmentType": "OTHER",
     "companyUrl": "https://floridastatepa.com/",
     "url": "https://floridastatepa.com/join-the-team/public-adjuster-apprentice-fl",
+    "logo": "/logos/companies/florida-state-public-adjusters-inc.png",
     "locs": [
       "FL"
     ]
@@ -226,6 +233,7 @@
     "companyUrl": "https://floridastatepa.com/",
     "url": "https://floridastatepa.com/join-the-team",
     "jsonld": false,
+    "logo": "/logos/companies/florida-state-public-adjusters-inc.png",
     "locs": [
       "CO"
     ]
@@ -255,6 +263,7 @@
     "companyUrl": "https://rockwallnpa.com/",
     "url": "https://rockwall.bamboohr.com/careers/33",
     "jsonld": false,
+    "logo": "/logos/companies/rockwall-national-public-adjusters.png",
     "locs": [
       "SC"
     ]
@@ -284,6 +293,7 @@
     "companyUrl": "https://rockwallnpa.com/",
     "url": "https://rockwall.bamboohr.com/careers/32",
     "jsonld": false,
+    "logo": "/logos/companies/rockwall-national-public-adjusters.png",
     "locs": [
       "TX"
     ]
@@ -311,6 +321,7 @@
       "Full-time, with pay negotiated based on experience; the posting asks applicants to email a resume and LinkedIn profile."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/tiger-adjusters.png",
     "locs": [
       "TX"
     ]
@@ -338,6 +349,7 @@
       "Full-time, with pay negotiated based on experience; applicants send a resume per the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/tiger-adjusters.png",
     "locs": [
       "NJ"
     ]
@@ -365,6 +377,7 @@
       "Pay is base salary plus performance pay tied to claim results, with paid training; apply through the form on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/select-adjusters.png",
     "locs": [
       "AZ"
     ]
@@ -392,6 +405,7 @@
       "Pay is commission on successful claims with a flexible schedule; apply by emailing a resume as described on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/panther-public-adjusting.png",
     "locs": [
       "NJ"
     ]
@@ -419,6 +433,7 @@
       "Pay depends on experience, and healthcare and a 401(k) are offered."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/mla-claims.png",
     "locs": [
       "PA"
     ]
@@ -445,6 +460,7 @@
       "Xactimate, negotiation skills, and being bilingual are all pluses."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/cohen-and-associates-public-adjusters.png",
     "locs": [
       "FL"
     ]
@@ -472,6 +488,7 @@
       "Compensation is discussed after an interview; the careers page explains how to send a resume."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/tutwiler-and-associates-public-adjusters.png",
     "locs": [
       "FL"
     ]
@@ -499,6 +516,7 @@
     ],
     "validThrough": "2027-01-16",
     "sourceUrl": "https://job-boards.greenhouse.io/alliedpublicadjusters/jobs/4379732009",
+    "logo": "/logos/companies/allied-public-adjusters.png",
     "locs": [
       "CA"
     ]
@@ -526,6 +544,7 @@
     ],
     "validThrough": "2027-01-16",
     "sourceUrl": "https://job-boards.greenhouse.io/alliedpublicadjusters/jobs/4379627009",
+    "logo": "/logos/companies/allied-public-adjusters.png",
     "locs": [
       "CA"
     ]
@@ -553,6 +572,7 @@
     ],
     "validThrough": "2027-01-16",
     "sourceUrl": "https://job-boards.greenhouse.io/alliedpublicadjusters/jobs/4444795009",
+    "logo": "/logos/companies/allied-public-adjusters.png",
     "locs": [
       "remote"
     ]
@@ -580,6 +600,7 @@
     ],
     "validThrough": "2027-01-16",
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4330432009",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "WV"
     ]
@@ -607,6 +628,7 @@
     ],
     "validThrough": "2027-01-16",
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4449000009",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA",
       "remote"
@@ -635,6 +657,7 @@
       "Newer licensees get structured training and mentorship, experienced adjusters get qualified leads and claims systems, and the office handles contracts, compliance, invoicing, and mortgage-company payments. Apply through the BambooHR posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/rockwall-national-public-adjusters.png",
     "locs": [
       "FL"
     ]
@@ -662,6 +685,7 @@
       "Newer licensees get structured training and mentorship, experienced adjusters get qualified leads and claims systems, and the office handles contracts, compliance, invoicing, and mortgage-company payments. Apply through the BambooHR posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/rockwall-national-public-adjusters.png",
     "locs": [
       "FL"
     ]
@@ -689,6 +713,7 @@
       "Newer licensees get structured training and mentorship, experienced adjusters get qualified leads and claims systems, and the office handles contracts, compliance, invoicing, and mortgage-company payments. Apply through the BambooHR posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/rockwall-national-public-adjusters.png",
     "locs": [
       "TX"
     ]
@@ -716,6 +741,7 @@
       "Newer licensees get structured training and mentorship, experienced adjusters get qualified leads and claims systems, and the office handles contracts, compliance, invoicing, and mortgage-company payments. Apply through the BambooHR posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/rockwall-national-public-adjusters.png",
     "locs": [
       "TX"
     ]
@@ -744,6 +770,7 @@
     ],
     "validThrough": "2027-01-16",
     "addressRegion": "PA",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -772,6 +799,7 @@
     ],
     "validThrough": "2027-01-16",
     "remote": true,
+    "logo": "/logos/companies/vpa-public-claims-adjusting.png",
     "locs": [
       "remote"
     ]
@@ -800,6 +828,7 @@
       "Pay is salary plus commission based on experience, with healthcare and a 401(k). Apply through the posting or by emailing a resume to the firm."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/mla-claims.png",
     "locs": [
       "PA"
     ]
@@ -829,6 +858,7 @@
     "validThrough": "2027-01-16",
     "addressLocality": "Philadelphia",
     "addressRegion": "PA",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -857,6 +887,7 @@
       "Candidates near Naples, Orlando, Tampa, Daytona Beach, and Central or Southwest Florida are especially welcome. Reach out through the form on the careers page."
     ],
     "validThrough": "2026-12-23",
+    "logo": "/logos/companies/experienced-public-adjusters.png",
     "locs": [
       "FL"
     ]
@@ -884,6 +915,7 @@
       "VPA covers public adjuster licensing fees and transition support. The role is on-site and requires relocation; apply with the form on the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/vpa-public-claims-adjusting.png",
     "locs": [
       "KY"
     ]
@@ -912,6 +944,7 @@
       "The firm wants someone with a track record in commercial insurance claims, commercial real estate, or CRE finance, and lists a draw against commissions, team overrides, and performance-based equity."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/adjusters-international-mbc.png",
     "locs": [
       "CO"
     ]
@@ -940,6 +973,7 @@
       "The firm describes the work as work-from-home with free training. Each role has its own application form on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/insurance-claim-recovery-support.png",
     "locs": [
       "FL",
       "TX",
@@ -971,6 +1005,7 @@
     ],
     "validThrough": "2027-01-16",
     "addressRegion": "NY",
+    "logo": "/logos/companies/manhattan-public-adjustment.png",
     "locs": [
       "NY"
     ]
@@ -998,6 +1033,7 @@
       "Apply through the form on the careers page; the firm says it replies within two business days."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/claims-public-adjusting-inc.png",
     "locs": [
       "TX"
     ]
@@ -1025,6 +1061,7 @@
       "Apply through the careers page form and pick the Thousand Oaks Licensed Public Adjuster role."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/claims-public-adjusting-inc.png",
     "locs": [
       "CA"
     ]
@@ -1053,6 +1090,7 @@
     ],
     "validThrough": "2027-01-16",
     "employmentType": "FULL_TIME",
+    "logo": "/logos/companies/claims-public-adjusting-inc.png",
     "locs": [
       "TX"
     ]
@@ -1082,6 +1120,7 @@
     ],
     "validThrough": "2027-01-16",
     "employmentType": "FULL_TIME",
+    "logo": "/logos/companies/claims-public-adjusting-inc.png",
     "locs": [
       "TX"
     ]
@@ -1110,6 +1149,7 @@
       "This is a 1099, commission-only job with no base or draw. You need outside sales or other closing experience. A Tennessee public adjuster license is preferred, and the firm helps unlicensed hires get one. The posting runs through Dec 4, 2026."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/firstcall-claims.png",
     "locs": [
       "TN"
     ]
@@ -1138,6 +1178,7 @@
       "According to the posted job description, pay is a $43,888 base plus uncapped commission, with separate percentages for lead generation, contract signing, and adjusting work. You need a Colorado public adjuster license or must get one within 30 days of hire. Apply with a resume and cover letter on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/c3-group.svg",
     "locs": [
       "CO",
       "remote"
@@ -1167,6 +1208,7 @@
       "Pay is listed at $60,000–$250,000 a year plus commissions. Benefits include medical, dental, vision, an FSA, PTO, and a 401(k) with a 3% company contribution. A public adjuster license is preferred. Apply through the form on the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/sunpoint-public-adjusters.png",
     "locs": [
       "CA",
       "remote"
@@ -1196,6 +1238,7 @@
       "Pay is $30–$34 an hour for about 40 hours a week. Benefits include health, dental, vision, an FSA, PTO, and a matched 401(k). Apply through the form on the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/sunpoint-public-adjusters.png",
     "locs": [
       "WA"
     ]
@@ -1224,6 +1267,7 @@
       "Pay is commission-based, with earnings listed at $125K–$400K+ a year. Benefits include medical, dental, vision, and a 401(k) with a 3% company contribution. A degree or equivalent experience is preferred. Apply through the form on the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/sunpoint-public-adjusters.png",
     "locs": [
       "WA"
     ]
@@ -1252,6 +1296,7 @@
       "For candidates without a license, the firm publishes a free Texas licensing study guide with practice questions. Apply through the careers page form with a resume."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/crossroads-insurance-recovery-advocates.png",
     "locs": [
       "TX"
     ]
@@ -1280,6 +1325,7 @@
       "This W-2 job pays hourly plus uncapped commission, with expected earnings of $92k–$108k+. It includes paid field coaching, a territory-based flexible schedule, and a company truck depending on role and performance. Canvassing or field sales experience is preferred, and you need a driver's license and reliable transportation."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/ak-public-adjusters.png",
     "locs": [
       "MD"
     ]
@@ -1308,6 +1354,7 @@
       "No experience is needed, since Metro provides training and ongoing mentorship and you set your own hours. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "CO",
       "remote"
@@ -1337,6 +1384,7 @@
       "No prior experience is required. Metro provides training and mentorship, lets you earn while you learn, and offers a path to build and lead your own team. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "MD"
     ]
@@ -1365,6 +1413,7 @@
       "To apply, email a resume and short introduction to the address listed on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/shoreline-public-adjusters.png",
     "locs": [
       "FL",
       "MN",
@@ -1397,6 +1446,7 @@
       "Select advertises base pay plus performance pay, paid training, and promotion from within. Apply through the form on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/select-adjusters.png",
     "locs": [
       "AZ"
     ]
@@ -1424,7 +1474,8 @@
       "It is hiring full-time public adjusters who are licensed or in the process of getting licensed. Adjusters advocate for clients and negotiate settlements, backed by claims coordinators and an internal operations team.",
       "Gavnat offers training and mentorship for both experienced and newer adjusters. Apply from the careers page."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2027-01-16",
+    "logo": "/logos/companies/gavnat-public-insurance-adjusters.png"
   },
   {
     "id": "metro-nj-claims-representative-610527",
@@ -1450,6 +1501,7 @@
       "No prior experience is required. Metro provides training and mentorship, and you can set your own part-time or full-time schedule. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "remote"
     ]
@@ -1478,6 +1530,7 @@
       "Tiger wants a dependable self-starter with sales and business development skills who is comfortable with CRM tools. Pay is negotiated based on experience; apply through the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/tiger-adjusters.png",
     "locs": [
       "OH"
     ]
@@ -1506,6 +1559,7 @@
       "The firm lists pay of $50,000 to $150,000 a year plus bonus and commission, with a flexible schedule and an apprenticeship track. Send a resume from the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/ifile-claims.png",
     "locs": [
       "FL",
       "PA",
@@ -1536,6 +1590,7 @@
       "An adjusting or construction background is preferred but not required for unlicensed candidates. Send a resume to the email listed on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/claim-concepts.png",
     "locs": [
       "FL",
       "GA",
@@ -1567,6 +1622,7 @@
       "No experience is needed; Metro provides training and ongoing mentorship, and reps choose part-time or full-time hours. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "remote"
     ]
@@ -1595,6 +1651,7 @@
       "Metro offers paid training, licensing support, a flexible schedule, and a stated pay range of $35,000 to $125,000 with performance-based upside. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "MO"
     ]
@@ -1622,6 +1679,7 @@
       "Newly licensed adjusters get structured training and mentorship, while experienced adjusters get the firm’s processes and administrative support. Apply through the BambooHR posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/rockwall-national-public-adjusters.png",
     "locs": [
       "TX"
     ]
@@ -1651,6 +1709,7 @@
       "Metro offers paid training, licensing support, a flexible schedule, and a stated pay range of $35,000 to $125,000 with performance-based upside. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "OK"
     ]
@@ -1680,6 +1739,7 @@
       "Metro offers paid training, licensing support, a flexible schedule, and a stated pay range of $35,000 to $125,000 with performance-based upside. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NV"
     ]
@@ -1707,6 +1767,7 @@
       "The posting asks for 5+ years in HR or people operations, 3+ years of management, and experience designing a training program. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/allied-public-adjusters.png",
     "locs": [
       "CA"
     ]
@@ -1736,6 +1797,7 @@
       "An active California public adjuster license and 5+ years of property-claims experience are required. The posting lists a base salary starting at $100,000, an incentive at least equal to base, $200,000+ on-target earnings, and stock options. Apply by resume per the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/justclaims.png",
     "locs": [
       "CA",
       "remote"
@@ -1766,6 +1828,7 @@
       "An active Texas public adjuster license and 5+ years of property-claims experience are required. The posting lists a base salary starting at $100,000, an incentive at least equal to base, $200,000+ on-target earnings, and stock options. Apply by resume per the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/justclaims.png",
     "locs": [
       "TX",
       "remote"
@@ -1796,6 +1859,7 @@
       "An active Florida public adjuster license and 5+ years of property-claims experience are required. The posting lists a base salary starting at $100,000, an incentive at least equal to base, $200,000+ on-target earnings, and stock options. Apply by resume per the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/justclaims.png",
     "locs": [
       "FL",
       "remote"
@@ -1824,6 +1888,7 @@
       "No pay figures are posted. Contact the firm through its careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/american-financial-claims.png",
     "locs": [
       "FL"
     ]
@@ -1853,6 +1918,7 @@
     ],
     "validThrough": "2027-01-16",
     "salary": "$35k – $125k",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "OH"
     ]
@@ -1882,6 +1948,7 @@
     ],
     "validThrough": "2027-01-16",
     "salary": "$35k – $125k",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "VA"
     ]
@@ -1910,6 +1977,7 @@
       "Part-time or full-time with a flexible schedule, worked remotely or in person. No pay figures are posted. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "CA",
       "remote"
@@ -1939,6 +2007,7 @@
       "Part-time or full-time with a flexible schedule, worked remotely or in person. No pay figures are posted. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ",
       "remote"
@@ -1968,6 +2037,7 @@
       "Part-time or full-time, remote or in person, with a self-set schedule. No pay figures are posted. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "CO",
       "remote"
@@ -1997,6 +2067,7 @@
       "Part-time or full-time, remote and in-person, with a self-set schedule. No pay figures are posted. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ",
       "remote"
@@ -2025,6 +2096,7 @@
       "Pay is commission-based with flexible hours, and travel is limited to areas you choose or remote work from home. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -2053,6 +2125,7 @@
       "Metro offers paid training, licensing support, a flexible schedule, and a stated pay range of $35,000 to $125,000 with performance-based upside. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "IN"
     ]
@@ -2081,6 +2154,7 @@
       "Metro offers paid training, licensing support, a flexible schedule, and a stated pay range of $35,000 to $125,000 with performance-based upside. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "WI"
     ]
@@ -2109,6 +2183,7 @@
       "Metro offers paid training, licensing support, a flexible schedule, and a stated pay range of $35,000 to $125,000 with performance-based upside. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "SD"
     ]
@@ -2137,6 +2212,7 @@
       "Metro offers paid training, licensing support, a flexible schedule, and a stated pay range of $35,000 to $125,000 with performance-based upside. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "WV"
     ]
@@ -2165,6 +2241,7 @@
       "Pay is commission-based, with earnings listed at $125K–$400K+ a year. Benefits include medical, dental, vision, and a 401(k) with a 3% company contribution. A degree or equivalent experience is preferred. Apply through the form on the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/sunpoint-public-adjusters.png",
     "locs": [
       "ID"
     ]
@@ -2193,6 +2270,7 @@
       "Pay is commission-based, with earnings listed at $125K–$400K+ a year. Benefits include medical, dental, vision, and a 401(k) with a 3% company contribution. A degree or equivalent experience is preferred. Apply through the form on the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/sunpoint-public-adjusters.png",
     "locs": [
       "OR"
     ]
@@ -2221,6 +2299,7 @@
     "applyUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4471551009",
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4471551009",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -2247,6 +2326,7 @@
     "applyUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4372297009",
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4372297009",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "SC"
     ]
@@ -2275,6 +2355,7 @@
     "applyUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4315760009",
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4315760009",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -2303,6 +2384,7 @@
       "The posting lists full- or part-time work and compensation of $35,000 to $125,000. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -2331,6 +2413,7 @@
       "The posting lists full- or part-time work and compensation of $35,000 to $125,000. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -2359,6 +2442,7 @@
       "The posting lists full- or part-time work and compensation of $35,000 to $125,000. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NC"
     ]
@@ -2387,6 +2471,7 @@
       "The posting lists full- or part-time work and compensation of $35,000 to $125,000. A valid driver’s license and reliable transportation are required. Apply on Greenhouse."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "MD"
     ]
@@ -2415,6 +2500,7 @@
     "applyUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4369490009",
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4369490009",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "IN",
       "remote"
@@ -2445,6 +2531,7 @@
     "applyUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4462541009",
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4462541009",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA",
       "remote"
@@ -2475,6 +2562,7 @@
     "applyUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4477819009",
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4477819009",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA",
       "remote"
@@ -2504,6 +2592,7 @@
     "applyUrl": "https://surfsideclaims.com/surfside-claims-is-hiring/",
     "sourceUrl": "https://surfsideclaims.com/surfside-claims-is-hiring/",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/surfside-claims.png",
     "locs": [
       "FL"
     ]
@@ -2533,6 +2622,7 @@
     "applyUrl": "https://homelandpa.com/about/join-our-team/",
     "sourceUrl": "https://homelandpa.com/about/join-our-team/",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/homeland-public-adjusters.png",
     "locs": [
       "FL",
       "NJ",
@@ -2563,6 +2653,7 @@
     "applyUrl": "https://goldstaradjusters.com/employment/",
     "sourceUrl": "https://goldstaradjusters.com/employment/",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/gold-star-adjusters.png",
     "locs": [
       "FL"
     ]
@@ -2590,6 +2681,7 @@
     "applyUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "sourceUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -2617,6 +2709,7 @@
     "sourceUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "salary": "$20–$23 per hour",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -2644,6 +2737,7 @@
     "sourceUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "salary": "$150,000–$200,000",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -2672,6 +2766,7 @@
     "sourceUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "salary": "$35–$45 per hour",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -2699,6 +2794,7 @@
     "sourceUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "salary": "$23–$28 per hour",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -2726,6 +2822,7 @@
     "sourceUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "salary": "$95,000–$130,000",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -2753,6 +2850,7 @@
     "sourceUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "salary": "$90,000–$125,000",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -2780,6 +2878,7 @@
     "sourceUrl": "https://www.unitedpublicadjusters.com/about/careers/",
     "salary": "$100,000–$140,000",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -2808,6 +2907,7 @@
     "applyUrl": "https://manhattanpublicadjustment.com/careers/",
     "sourceUrl": "https://manhattanpublicadjustment.com/careers/",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/manhattan-public-adjustment.png",
     "locs": [
       "NY"
     ]
@@ -2836,6 +2936,7 @@
     "sourceUrl": "https://manhattanpublicadjustment.com/careers/",
     "salary": "$96,000–$120,000 base + commission",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/manhattan-public-adjustment.png",
     "locs": [
       "NY"
     ]
@@ -2863,6 +2964,7 @@
     "sourceUrl": "https://manhattanpublicadjustment.com/careers/",
     "salary": "From $96,000 base + commission",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/manhattan-public-adjustment.png",
     "locs": [
       "NY"
     ]
@@ -2890,6 +2992,7 @@
     "applyUrl": "https://manhattanpublicadjustment.com/careers/",
     "sourceUrl": "https://manhattanpublicadjustment.com/careers/",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/manhattan-public-adjustment.png",
     "locs": [
       "NY"
     ]
@@ -2916,7 +3019,8 @@
     "url": "https://manhattanpublicadjustment.com/careers/",
     "applyUrl": "https://manhattanpublicadjustment.com/careers/",
     "sourceUrl": "https://manhattanpublicadjustment.com/careers/",
-    "validThrough": "2027-01-16"
+    "validThrough": "2027-01-16",
+    "logo": "/logos/companies/manhattan-public-adjustment.png"
   },
   {
     "id": "justclaims-sr-licensed-pa-san-francisco",
@@ -2943,6 +3047,7 @@
     "sourceUrl": "https://justclaims.ai/careers/sr-claims-professional-licensed-public-adjuster-sf/",
     "salary": "$150,000+ base; $250,000+ OTE",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/justclaims.png",
     "locs": [
       "remote"
     ]
@@ -2970,6 +3075,7 @@
     "applyUrl": "https://advantagepafl.com/career/",
     "sourceUrl": "https://advantagepafl.com/career/",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/advantage-pa.png",
     "locs": [
       "FL"
     ]
@@ -2998,6 +3104,7 @@
     "sourceUrl": "https://job-boards.greenhouse.io/metropublicadjustment/jobs/4477749009",
     "salary": "$35,000–$110,000 (commission average)",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -3025,6 +3132,7 @@
     "sourceUrl": "https://odryclaims.com/careers",
     "salary": "$100,000–$150,000 (contract/commission)",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/odry-claims.png",
     "locs": [
       "remote"
     ]
@@ -3050,7 +3158,8 @@
     "url": "https://yorkpublicadjusting.com/about-us",
     "applyUrl": "https://yorkpublicadjusting.com/about-us",
     "sourceUrl": "https://yorkpublicadjusting.com/about-us",
-    "validThrough": "2027-01-16"
+    "validThrough": "2027-01-16",
+    "logo": "/logos/companies/york-public-adjusting.png"
   },
   {
     "id": "metro-claims-rep-628238-md",
@@ -3076,6 +3185,7 @@
       "Metro says it provides ongoing training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "MD",
       "remote"
@@ -3105,6 +3215,7 @@
       "Metro says it provides ongoing training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "CO",
       "remote"
@@ -3135,6 +3246,7 @@
       "Compensation is production-based and commensurate with experience, with healthcare and 401(k) available. Apply through the posting or email a resume to the firm."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/mla-claims.png",
     "locs": [
       "PA"
     ]
@@ -3163,6 +3275,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ",
       "remote"
@@ -3193,6 +3306,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ",
       "remote"
@@ -3223,6 +3337,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "MD",
       "remote"
@@ -3253,6 +3368,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "TX",
       "remote"
@@ -3283,6 +3399,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NC",
       "remote"
@@ -3313,6 +3430,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "WV",
       "remote"
@@ -3343,6 +3461,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "SC",
       "remote"
@@ -3373,6 +3492,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "OH",
       "remote"
@@ -3402,6 +3522,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3430,6 +3551,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3458,6 +3580,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "OH"
     ]
@@ -3486,6 +3609,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "GA"
     ]
@@ -3513,6 +3637,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3540,6 +3665,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -3568,6 +3694,7 @@
       "Metro says it provides training. Pay is not listed. Apply through the Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA",
       "remote"
@@ -3596,6 +3723,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "remote"
     ]
@@ -3623,6 +3751,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ",
       "remote"
@@ -3651,6 +3780,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3678,6 +3808,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3705,6 +3836,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -3732,6 +3864,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "GA"
     ]
@@ -3759,6 +3892,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "OH"
     ]
@@ -3785,6 +3919,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3812,6 +3947,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3838,6 +3974,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3865,6 +4002,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ",
       "remote"
@@ -3892,6 +4030,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -3919,6 +4058,7 @@
       "Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "CO"
     ]
@@ -3947,6 +4087,7 @@
       "Pay is not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA",
       "remote"
@@ -3976,6 +4117,7 @@
       "Pay is not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "OH",
       "remote"
@@ -4005,6 +4147,7 @@
       "Pay is not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "GA",
       "remote"
@@ -4034,6 +4177,7 @@
       "Pay is not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "SC",
       "remote"
@@ -4063,6 +4207,7 @@
       "Pay is not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NC",
       "remote"
@@ -4092,6 +4237,7 @@
       "Pay is not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "MD",
       "remote"
@@ -4121,6 +4267,7 @@
       "Pay is not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "WV",
       "remote"
@@ -4150,6 +4297,7 @@
       "Pay is not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -4177,6 +4325,7 @@
       "The posted compensation range is $190,000–$275,000. The page does not say which office the role works from (headquarters is in Melville, NY; there is also a Queens office). Apply through the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png",
     "locs": [
       "NY"
     ]
@@ -4203,7 +4352,8 @@
       "Manhattan Public Adjustment is hiring a Public Adjuster | Outside Sales Representative (Field). Per the careers page, after the firm identifies a prospect, you contact homeowners and business owners to explain its services and how it can help them through the claims process. Extensive training is offered.",
       "The role is field / on-site and 1099. Compensation is listed as base / commission with advance performance bonus(es); no amounts given. Apply through the careers application form."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2027-01-16",
+    "logo": "/logos/companies/manhattan-public-adjustment.png"
   },
   {
     "id": "manhattan-pa-estimator-nyc",
@@ -4226,7 +4376,8 @@
       "Manhattan Public Adjustment is hiring an Estimator. Per the careers page, the work covers on-site meetings, photos, video, 3-D scans, moisture readings, thermal imaging scans and estimating, using your own judgment to meet the firm’s quality standards.",
       "The role is field / on-site, 1099, paid hourly (rate not listed). Apply through the careers application form."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2027-01-16",
+    "logo": "/logos/companies/manhattan-public-adjustment.png"
   },
   {
     "id": "claims-pa-xactimate-estimator-inspector-thousand-oaks",
@@ -4251,6 +4402,7 @@
       "The page gives no pay figure or detailed duties for this role. Apply through the application form on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/claims-public-adjusting-inc.png",
     "locs": [
       "CA"
     ]
@@ -4278,6 +4430,7 @@
       "Pay not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -4305,6 +4458,7 @@
       "Pay not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -4332,6 +4486,7 @@
       "Pay not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "CO"
     ]
@@ -4359,6 +4514,7 @@
       "Pay not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "WI"
     ]
@@ -4386,6 +4542,7 @@
       "Pay not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -4413,6 +4570,7 @@
       "Pay not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NC"
     ]
@@ -4440,6 +4598,7 @@
       "Pay not listed. Apply through the original Greenhouse posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -4469,7 +4628,8 @@
     "validThrough": "2027-01-16",
     "locs": [
       "NY"
-    ]
+    ],
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png"
   },
   {
     "id": "united-pa-sales-operations-coordinator-ny",
@@ -4497,7 +4657,8 @@
     "validThrough": "2027-01-16",
     "locs": [
       "NY"
-    ]
+    ],
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png"
   },
   {
     "id": "united-pa-vp-external-affairs-strategic-partnerships-ny",
@@ -4524,7 +4685,8 @@
     "validThrough": "2027-01-16",
     "locs": [
       "NY"
-    ]
+    ],
+    "logo": "/logos/companies/united-public-adjusters-and-appraisers.png"
   },
   {
     "id": "mla-claims-regional-manager-nj",
@@ -4552,7 +4714,8 @@
     "validThrough": "2027-01-16",
     "locs": [
       "NJ"
-    ]
+    ],
+    "logo": "/logos/companies/mla-claims.png"
   },
   {
     "id": "mla-claims-forensic-accountant-bi-specialist-pa",
@@ -4581,7 +4744,8 @@
     "validThrough": "2027-01-16",
     "locs": [
       "PA"
-    ]
+    ],
+    "logo": "/logos/companies/mla-claims.png"
   },
   {
     "id": "metro-4505993009-work-study-scholarship",
@@ -4608,6 +4772,7 @@
     ],
     "salary": "Scholarship up to $6,000",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "remote"
     ]
@@ -4636,7 +4801,8 @@
     "validThrough": "2027-01-16",
     "locs": [
       "FL"
-    ]
+    ],
+    "logo": "/logos/companies/us-claims-adjusters.png"
   },
   {
     "id": "tiger-adjusters-public-adjuster-league-city-tx",
@@ -4661,6 +4827,7 @@
       "Full-time; pay is negotiated based on experience. Apply through the Tiger Adjusters careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/tiger-adjusters.png",
     "locs": [
       "TX"
     ]
@@ -4687,7 +4854,8 @@
       "The page asks for an active Hawaiʻi public adjuster license and residential and/or commercial experience. Pay is not listed.",
       "Apply through the short form on the firm’s page."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2027-01-16",
+    "logo": "/logos/companies/island-claims.png"
   },
   {
     "id": "island-claims-apprentice-trainee-hawaii",
@@ -4711,7 +4879,8 @@
       "The page asks for a great attitude, work ethic, and eagerness to learn the claims process, and says it will guide you through Hawaiʻi public adjuster licensing when you are ready. Pay is not listed.",
       "Apply through the short form on the firm’s page."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2027-01-16",
+    "logo": "/logos/companies/island-claims.png"
   },
   {
     "id": "island-claims-field-adjuster-hawaii",
@@ -4735,7 +4904,8 @@
       "The page says the work involves ladders and roofs and that a Hawaiʻi PA license is required. Pay is not listed.",
       "Apply through the short form on the firm’s page."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2027-01-16",
+    "logo": "/logos/companies/island-claims.png"
   },
   {
     "id": "island-claims-xactimate-estimator-hawaii",
@@ -4760,6 +4930,7 @@
       "Apply through the short form on the firm’s page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/island-claims.png",
     "locs": [
       "remote"
     ]
@@ -4787,6 +4958,7 @@
       "Apply through the form on the firm’s page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/irwin-and-associates.png",
     "locs": [
       "LA"
     ]
@@ -4816,6 +4988,7 @@
     "validThrough": "2027-01-16",
     "employmentType": "OTHER",
     "companyUrl": "https://metropublicadjustment.com/",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "CO"
     ]
@@ -4845,6 +5018,7 @@
     "validThrough": "2027-01-16",
     "employmentType": "OTHER",
     "companyUrl": "https://metropublicadjustment.com/",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "NJ"
     ]
@@ -4874,6 +5048,7 @@
     "validThrough": "2027-01-16",
     "employmentType": "OTHER",
     "companyUrl": "https://metropublicadjustment.com/",
+    "logo": "/logos/companies/metro-public-adjustment.png",
     "locs": [
       "PA"
     ]
@@ -4907,6 +5082,7 @@
     "applicantRegions": [
       "US"
     ],
+    "logo": "/logos/companies/coastal-claims-services.png",
     "locs": [
       "remote"
     ]
@@ -4937,6 +5113,7 @@
     "applyUrl": "https://crestviewpa.com/careers/",
     "sourceUrl": "https://crestviewpa.com/careers/",
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/crestview-public-adjusters.png",
     "locs": [
       "FL",
       "NJ",
@@ -4975,6 +5152,7 @@
       "👉 Apply: https://jobs.gusto.com/postings/swiftpa-llc-outside-sales-representative-denver-co-8e123746-64d9-4218-8d48-b4a503a7052c"
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/swift-public-adjusters.png",
     "locs": [
       "CO"
     ]
@@ -5002,6 +5180,7 @@
       "It asks for an active Florida public adjuster license or the ability to transfer one, property claims experience, comfort with Xactimate or similar software, and a reliable vehicle with willingness to travel for inspections. The page says compensation depends on the role, license and experience; no pay figure is listed. Apply through the form on the careers page or email a resume to the firm."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/global-public-adjusters.png",
     "locs": [
       "FL"
     ]
@@ -5029,6 +5208,7 @@
       "It asks for a Florida public adjuster apprentice license or readiness to get one, and a valid driver's license and reliable transportation; a construction, roofing, restoration, insurance or sales background is a plus. The page says compensation depends on the role, license and experience; no pay figure is listed. Apply through the form on the careers page."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/global-public-adjusters.png",
     "locs": [
       "FL"
     ]
@@ -5057,6 +5237,7 @@
       "It asks for a bachelor's degree, at least five years in property adjusting or other insurance-related work, a Texas public adjuster license, and advanced Xactimate estimating skills. Pay is not listed. Apply online from the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/true-view-commercial.png",
     "locs": [
       "TX"
     ]
@@ -5086,6 +5267,7 @@
       "It asks for 2 years of experience in the property insurance field or a related area and a Texas public adjuster license. Pay is not listed. Apply online from the posting."
     ],
     "validThrough": "2027-01-16",
+    "logo": "/logos/companies/true-view-commercial.png",
     "locs": [
       "TX"
     ]
@@ -5112,6 +5294,7 @@
       "The page describes the role as turning field documentation into results by reviewing policies, building the claim and negotiating fair settlements, including policy and coverage review and claim presentation and negotiation with carriers. It says no license is needed. Pay is not listed.",
       "Apply through the short form on the firm’s page."
     ],
-    "validThrough": "2027-01-17"
+    "validThrough": "2027-01-17",
+    "logo": "/logos/companies/island-claims.png"
   }
 ]

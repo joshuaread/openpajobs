@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import {
   SITE, GA_SNIPPET, esc, isExpired, resolveValidThrough, renderJobPage, buildJsonLd, jsonLdSkipReason,
   missingRequired, extractJsonLd, checkGoogleJobPosting, isFeaturedNow, featuredProblems,
+  loadCompanies, withCompanyLogo,
 } from "./lib/jobs.mjs";
 import { writeStatePages, injectStateLinks } from "./lib/states.mjs";
 import { loadSponsors, sponsorProblems, injectSponsors, injectSponsorPage, sponsorStats, PAGE_SLOTS } from "./lib/sponsors.mjs";
@@ -65,6 +66,9 @@ export function build({ root, now = new Date(), log = console.log } = {}) {
   const jobs = JSON.parse(fs.readFileSync(path.join(root, "jobs.json"), "utf8"));
   const active = [], expired = [];
   for (const j of jobs) (isExpired(j, now) ? expired : active).push(j);
+  // Company logos: fill `logo` from data/companies.json (an explicit listing `logo` wins). jobs.json is not rewritten.
+  const companies = loadCompanies(root);
+  for (let i = 0; i < active.length; i++) active[i] = withCompanyLogo(active[i], companies);
 
   const report = {
     buildDate: today,

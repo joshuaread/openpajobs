@@ -1,5 +1,7 @@
 // Shared job logic: validation, location parsing, JobPosting JSON-LD, page rendering.
 // Ported from _gen/regen_jobs_ctj.py (markup kept byte-identical); JSON-LD rebuilt for Google for Jobs.
+import fs from "node:fs";
+import path from "node:path";
 import { ICON, THEME_BOOT, NAV, FOOTER, SVG_PIN, SVG_USER, SVG_DOLLAR } from "./templates.mjs";
 
 export const SITE = "https://openpajobs.com";
@@ -230,7 +232,7 @@ export function descriptionHtml(job) {
 }
 
 // Hosts that are ATS / job boards / directories, not the firm's own site.
-const NOT_FIRM_HOSTS = /(greenhouse\.io|applytojob\.com|bamboohr\.com|lever\.co|workday|indeed\.|ziprecruiter|linkedin\.com|himalayas\.app|memberclicks\.net|docs\.google\.com|salesjobs\.com|glassdoor|monster\.com|^publicadjuster\.com|bestpublicadjusters\.com)/i;
+const NOT_FIRM_HOSTS = /(greenhouse\.io|applytojob\.com|bamboohr\.com|lever\.co|workday|indeed\.|ziprecruiter|linkedin\.com|himalayas\.app|memberclicks\.net|docs\.google\.com|salesjobs\.com|glassdoor|monster\.com|gusto\.com)/i;
 /** Firm website for hiringOrganization.sameAs: companyUrl, else origin of apply/source URL if it is the firm's own domain. */
 export function firmSite(job) {
   if (job.companyUrl) return job.companyUrl;
@@ -420,4 +422,18 @@ export function checkGoogleJobPosting(ld) {
   for (const e of [].concat(ld.employmentType || [])) if (!EMP_ENUM.includes(e)) p.push("bad employmentType " + e);
   if (ld.directApply !== false) p.push("directApply should be false");
   return p;
+}
+
+// ---------- company logos (data/companies.json, files in logos/companies/) ----------
+// Keyed by the exact listing `company` name: { domain, logo?, source?, checked }.
+// A firm with no `logo` (no clean mark found) keeps the initials badge.
+export function loadCompanies(root) {
+  const fp = path.join(root, "data", "companies.json");
+  return fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, "utf8")) : {};
+}
+/** Listing with its logo filled from data/companies.json when the record has no explicit `logo`. */
+export function withCompanyLogo(job, companies) {
+  if (job.logo) return job;
+  const logo = companies[job.company]?.logo;
+  return logo ? { ...job, logo } : job;
 }
