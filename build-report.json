@@ -1,7 +1,7 @@
 {
-  "buildDate": "2026-12-18",
-  "total": 223,
-  "active": 183,
+  "buildDate": "2026-12-19",
+  "total": 224,
+  "active": 184,
   "droppedExpired": [
     "founding-placeholder",
     "metro-apprentice",
@@ -198,7 +198,8 @@
     "global-pa-licensed-public-adjuster-florida",
     "global-pa-apprentice-public-adjuster-florida",
     "true-view-commercial-public-insurance-adjuster-dallas-tx",
-    "true-view-commercial-sales-account-executive-dallas-tx"
+    "true-view-commercial-sales-account-executive-dallas-tx",
+    "shoreline-pa-producing-public-adjuster-florida"
   ],
   "jsonLdSkipped": {
     "noble-field-pa-sales": "jsonld:false on record",
@@ -485,7 +486,8 @@
     "global-pa-licensed-public-adjuster-florida": "ok",
     "global-pa-apprentice-public-adjuster-florida": "ok",
     "true-view-commercial-public-insurance-adjuster-dallas-tx": "ok",
-    "true-view-commercial-sales-account-executive-dallas-tx": "ok"
+    "true-view-commercial-sales-account-executive-dallas-tx": "ok",
+    "shoreline-pa-producing-public-adjuster-florida": "ok"
   },
   "removedPages": [],
   "featuredNow": [],
@@ -499,10 +501,10 @@
     "rockwall-houston": "rockwall-licensed-pa-houston-tx"
   },
   "sponsorStats": {
-    "listings": 183,
-    "firms": 44,
-    "remote": 47,
-    "florida": 22,
+    "listings": 184,
+    "firms": 45,
+    "remote": 48,
+    "florida": 23,
     "texas": 17
   },
   "statePages": [
@@ -520,7 +522,7 @@
     },
     {
       "url": "/jobs/florida/",
-      "listings": 22
+      "listings": 23
     },
     {
       "url": "/jobs/georgia/",
@@ -624,15 +626,15 @@
     },
     {
       "url": "/jobs/remote/",
-      "listings": 47
+      "listings": 48
     }
   ],
   "locationOptions": [
-    "remote:47",
+    "remote:48",
     "AZ:2",
     "CA:8",
     "CO:10",
-    "FL:22",
+    "FL:23",
     "GA:4",
     "ID:1",
     "IN:2",
@@ -659,5 +661,5 @@
     "WV:5",
     "WI:3"
   ],
-  "sitemapUrls": 242
+  "sitemapUrls": 243
 }

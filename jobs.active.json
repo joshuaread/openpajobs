@@ -5296,5 +5296,39 @@
     ],
     "validThrough": "2027-01-17",
     "logo": "/logos/companies/island-claims.png"
+  },
+  {
+    "id": "shoreline-pa-producing-public-adjuster-florida",
+    "title": "Producing Public Adjuster - Florida",
+    "company": "Shoreline Public Adjusters, LLC",
+    "location": "Florida",
+    "type": "Licensed PA",
+    "posted": "2026-12-19",
+    "tags": [
+      "florida",
+      "licensed",
+      "1099",
+      "contingency",
+      "remote"
+    ],
+    "url": "https://www.teamshoreline.com/join-our-team",
+    "applyUrl": "https://www.teamshoreline.com/join-our-team",
+    "sourceUrl": "https://www.teamshoreline.com/join-our-team",
+    "blurb": "Producing Public Adjuster\nShoreline Public Adjusters, LLC\n\nEmployment type: Contract, independent contractor (1099)\n\nWorkplace type: Remote + Onsite field work at client’s properties\n\nAvailable locations: Florida, Minnesota, Wisconsin, North Dakota and South Dakota\n\nPay type: Contingency only (no base pay)\n\nFor more information and to apply visit our website: https://www.teamshoreline.com/join-our-team",
+    "description": [
+      "Producing Public Adjuster",
+      "Shoreline Public Adjusters, LLC",
+      "Employment type: Contract, independent contractor (1099)",
+      "Workplace type: Remote + Onsite field work at client’s properties",
+      "Available locations: Florida, Minnesota, Wisconsin, North Dakota and South Dakota",
+      "Pay type: Contingency only (no base pay)",
+      "For more information and to apply visit our website: https://www.teamshoreline.com/join-our-team"
+    ],
+    "validThrough": "2027-01-18",
+    "logo": "/logos/companies/shoreline-public-adjusters.png",
+    "locs": [
+      "FL",
+      "remote"
+    ]
   }
 ]
