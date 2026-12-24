@@ -1,7 +1,7 @@
 {
   "buildDate": "2026-12-24",
-  "total": 224,
-  "active": 183,
+  "total": 226,
+  "active": 184,
   "droppedExpired": [
     "founding-placeholder",
     "metro-apprentice",
@@ -33,6 +33,7 @@
     "swift-pa-outside-sales-rep-des-moines",
     "swift-pa-licensed-outside-sales-springfield-mo",
     "metro-pa-claims-support-rep-entry-level-nc",
+    "gavnat-licensed-public-adjuster-or-license-candidate",
     "metro-remote-claims-representative-part-full-time-630810",
     "allied-claims-operations-manager-systems-ai",
     "metro-remote-claims-rep-630810-ri",
@@ -200,7 +201,9 @@
     "global-pa-apprentice-public-adjuster-florida",
     "true-view-commercial-public-insurance-adjuster-dallas-tx",
     "true-view-commercial-sales-account-executive-dallas-tx",
-    "shoreline-pa-producing-public-adjuster-florida"
+    "shoreline-pa-producing-public-adjuster-florida",
+    "gavnat-sales-public-adjuster-colorado",
+    "gavnat-client-relations-account-executive-colorado"
   ],
   "jsonLdSkipped": {
     "noble-field-pa-sales": "jsonld:false on record",
@@ -214,7 +217,6 @@
     "panther-pa-licensed-apprentice-multistate": "multi-listing pointer (type Various), not a single job — Google policy",
     "icrs-pa-estimator-office-texas": "multi-listing pointer (type Various), not a single job — Google policy",
     "crossroads-ira-houston-open-applications": "multi-listing pointer (type Various), not a single job — Google policy",
-    "gavnat-licensed-public-adjuster-or-license-candidate": "missing required: location(jobLocation/applicantLocationRequirements)",
     "claim-concepts-public-adjuster-fl-ga-sc": "multi-listing pointer (type Various), not a single job — Google policy",
     "allied-people-operations-director": "multi-listing pointer (type Various), not a single job — Google policy",
     "american-financial-claims-pa-trainee-miami": "multi-listing pointer (type Various), not a single job — Google policy",
@@ -487,10 +489,12 @@
     "global-pa-apprentice-public-adjuster-florida": "ok",
     "true-view-commercial-public-insurance-adjuster-dallas-tx": "ok",
     "true-view-commercial-sales-account-executive-dallas-tx": "ok",
-    "shoreline-pa-producing-public-adjuster-florida": "ok"
+    "shoreline-pa-producing-public-adjuster-florida": "ok",
+    "gavnat-sales-public-adjuster-colorado": "ok",
+    "gavnat-client-relations-account-executive-colorado": "ok"
   },
   "removedPages": [
-    "jobs/experienced-pa-licensed-and-apprentice-fl.html"
+    "jobs/gavnat-licensed-public-adjuster-or-license-candidate.html"
   ],
   "featuredNow": [],
   "featuredProblems": {},
@@ -503,7 +507,7 @@
     "rockwall-houston": "rockwall-licensed-pa-houston-tx"
   },
   "sponsorStats": {
-    "listings": 183,
+    "listings": 184,
     "firms": 44,
     "remote": 48,
     "florida": 22,
@@ -520,7 +524,7 @@
     },
     {
       "url": "/jobs/colorado/",
-      "listings": 10
+      "listings": 12
     },
     {
       "url": "/jobs/florida/",
@@ -635,7 +639,7 @@
     "remote:48",
     "AZ:2",
     "CA:8",
-    "CO:10",
+    "CO:12",
     "FL:22",
     "GA:4",
     "ID:1",
@@ -663,5 +667,5 @@
     "WV:5",
     "WI:3"
   ],
-  "sitemapUrls": 242
+  "sitemapUrls": 243
 }

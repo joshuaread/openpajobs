@@ -1961,7 +1961,7 @@
       "It is hiring full-time public adjusters who are licensed or in the process of getting licensed. Adjusters advocate for clients and negotiate settlements, backed by claims coordinators and an internal operations team.",
       "Gavnat offers training and mentorship for both experienced and newer adjusters. Apply from the careers page."
     ],
-    "validThrough": "2027-01-16"
+    "validThrough": "2026-12-23"
   },
   {
     "id": "metro-nj-claims-representative-610527",
@@ -5552,5 +5552,61 @@
       "For more information and to apply visit our website: https://www.teamshoreline.com/join-our-team"
     ],
     "validThrough": "2027-01-18"
+  },
+  {
+    "id": "gavnat-sales-public-adjuster-colorado",
+    "title": "Sales - Public Adjuster",
+    "company": "Gavnat Public Insurance Adjusters",
+    "location": "Colorado (Denver metro and surrounding markets)",
+    "type": "Sales",
+    "posted": "2026-12-21",
+    "tags": [
+      "colorado",
+      "denver",
+      "sales",
+      "full-time",
+      "commission"
+    ],
+    "url": "https://www.gavnat.com/job/sales-public-adjuster/",
+    "applyUrl": "https://www.gavnat.com/job/sales-public-adjuster/",
+    "sourceUrl": "https://www.gavnat.com/job/sales-public-adjuster/",
+    "blurb": "Full-time sales public adjuster generating new business across Gavnat public adjusting, estimating and supplementing services in the Denver metro area.",
+    "description": [
+      "Gavnat Public Insurance Adjusters lists a full-time Sales - Public Adjuster opening in Colorado, covering the Denver metro area and surrounding markets.",
+      "The role generates new business across Gavnat public adjusting, estimating and supplementing services with commercial property owners, homeowners, property managers, community associations, roofing and restoration contractors.",
+      "The posting prefers three or more years in consultative sales, public adjusting, property insurance claims or restoration sales, and says the hire must be able to obtain and maintain a Colorado public adjuster license before doing work that requires it. Pay is listed as a competitive, negotiable base salary plus performance-based commission, with health insurance, a 401(k) with company contribution and paid time off. No dollar amount is listed.",
+      "Apply by sending a CV or resume to jobs@gavnat.com, as the posting says."
+    ],
+    "validThrough": "2027-02-19",
+    "employmentType": "FULL_TIME",
+    "companyUrl": "https://www.gavnat.com/"
+  },
+  {
+    "id": "gavnat-client-relations-account-executive-colorado",
+    "title": "Client Relations – Account Executive",
+    "company": "Gavnat Public Insurance Adjusters",
+    "location": "Colorado (Denver metro and surrounding markets)",
+    "type": "Business Development",
+    "posted": "2026-12-22",
+    "tags": [
+      "colorado",
+      "denver",
+      "business-development",
+      "client-relations",
+      "full-time"
+    ],
+    "url": "https://www.gavnat.com/job/client-relations-account-executive/",
+    "applyUrl": "https://www.gavnat.com/job/client-relations-account-executive/",
+    "sourceUrl": "https://www.gavnat.com/job/client-relations-account-executive/",
+    "blurb": "Full-time client relations and business development role building referral partnerships for Gavnat in the Denver metro area.",
+    "description": [
+      "Gavnat Public Insurance Adjusters lists a full-time Client Relations – Account Executive opening in Colorado, covering the Denver metro area and surrounding markets.",
+      "The role builds relationships with commercial property owners, property managers, HOA boards, restoration and roofing contractors and other referral partners, and works with Gavnat sales, marketing and public adjusting teams.",
+      "The posting prefers three or more years in business development, client relations, strategic partnerships, account management or relationship-based sales. Pay is listed as a competitive, negotiable base salary plus performance-based bonus opportunities and an employee benefits package. No dollar amount is listed.",
+      "Apply by sending a CV or resume to jobs@gavnat.com, as the posting says."
+    ],
+    "validThrough": "2027-02-20",
+    "employmentType": "FULL_TIME",
+    "companyUrl": "https://www.gavnat.com/"
   }
 ]
