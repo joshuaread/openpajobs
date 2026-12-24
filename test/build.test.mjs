@@ -75,11 +75,12 @@ test("JSON-LD is </script>-injection safe and round-trips", () => {
   assert.equal(JSON.parse(s).title, job.title);
 });
 
-test("expired listings are dropped and their pages removed", () => {
+test("expired listings leave the board and sitemap; real jobs keep a noindex closed stub, the placeholder page is removed", () => {
   const dir = sandbox();
   const r = build({ root: dir, now: NOW, log: quiet });
   assert.ok(r.droppedExpired.includes("fapia-board"));
-  assert.ok(!fs.existsSync(path.join(dir, "jobs", "fapia-board.html")));
+  assert.ok(r.closedPages.includes("fapia-board"));
+  assert.match(fs.readFileSync(path.join(dir, "jobs", "fapia-board.html"), "utf8"), /<h1>This position has closed<\/h1>/);
   const sm = fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8");
   assert.ok(!sm.includes("fapia-board"));
   assert.ok(sm.includes("<loc>https://openpajobs.com/about.html</loc>"));
@@ -87,6 +88,10 @@ test("expired listings are dropped and their pages removed", () => {
   // far future: everything defaulted expires
   const r2 = build({ root: dir, now: new Date("2027-06-01T00:00:00Z"), log: quiet });
   assert.equal(r2.active, 0);
+  // the internal founding placeholder is not a job: once expired, its page is removed, not turned into a closed stub
+  assert.ok(r2.droppedExpired.includes("founding-placeholder"));
+  assert.ok(!r2.closedPages.includes("founding-placeholder"));
+  assert.ok(!fs.existsSync(path.join(dir, "jobs", "founding-placeholder.html")));
 });
 
 test("build is deterministic", () => {
@@ -205,7 +210,7 @@ test("every listing page has the Feature button (new tab); JSON-LD stays valid a
   assert.deepEqual(checkGoogleJobPosting(ld(dir2, "rockwall-austin")[0]), []);
   for (const f of fs.readdirSync(path.join(dir2, "jobs")).filter((f) => f.endsWith(".html"))) {
     const h = fs.readFileSync(path.join(dir2, "jobs", f), "utf8");
-    if (h.includes('http-equiv="refresh"')) continue;
+    if (h.includes('http-equiv="refresh"') || h.includes("<h1>This position has closed</h1>")) continue; // redirect / closed stubs are not listings
     const id = f.replace(/\.html$/, "");
     assert.ok(h.includes(`href="${FEATURE_URL}?client_reference_id=${id}" target="_blank" rel="noopener noreferrer">${FEATURE_LABEL}</a>`), f);
     assert.doesNotMatch(h, /coming later|may come later/i, f);

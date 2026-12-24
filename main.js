@@ -323,6 +323,8 @@
     });
   }
   var FEATURE_HOST = "https://buy.stripe.com/";
+  var FEATURE_URL = "https://buy.stripe.com/7sY4gA1gg3X70W24PLd3i02";
+  var FEATURE_LABEL = "Feature your listing — $49 for 30 days";
   function track(name, params) {
     try {
       if (typeof window.gtag !== "function") return;
@@ -415,7 +417,15 @@
       });
       var data = await res.json();
       if (data.success) {
-        statusEl.textContent = "Got it — check your inbox soon.";
+        if (statusEl.id === "post-status") {
+          // Highest-intent moment for an employer: offer the $49 Featured upgrade right after a free post.
+          // The link starts with FEATURE_HOST, so the site-wide click handler records featured_click.
+          statusEl.innerHTML =
+            'Got it — check your inbox soon. Want this job pinned to the top of the board? ' +
+            '<a href="' + FEATURE_URL + '" target="_blank" rel="noopener noreferrer">' + FEATURE_LABEL + "</a>";
+        } else {
+          statusEl.textContent = "Got it — check your inbox soon.";
+        }
         if (onSuccess) onSuccess(payload);
         form.reset();
       } else {

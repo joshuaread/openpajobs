@@ -21,6 +21,12 @@ for (const t of targets) {
     if (!places.length && !remote) p.push("missing jobLocation");
     for (const pl of places) if (!pl.address?.addressCountry || !(pl.address.addressRegion || pl.address.addressLocality)) p.push("jobLocation address incomplete");
     if (remote && !b.applicantLocationRequirements) p.push("TELECOMMUTE without applicantLocationRequirements");
+    for (const a of [].concat(b.applicantLocationRequirements || [])) {
+      const type = a && a["@type"];
+      if (type !== "Country" && type !== "State") p.push("applicantLocationRequirements bad @type " + type);
+      else if (type === "State" && /^(us|usa|u\.s\.|u\.s\.a\.|united states|united states of america)$/i.test(String(a.name ?? "").trim()))
+        p.push('applicantLocationRequirements State "' + a.name + '" is a country; use {"@type":"Country"}');
+    }
     if (!b.validThrough) w.push("no validThrough"); else if (Date.parse(b.validThrough) < Date.now()) p.push("validThrough in the past (expired)");
     if (!b.employmentType) w.push("no employmentType");
     if (!b.hiringOrganization?.sameAs) w.push("no hiringOrganization.sameAs");

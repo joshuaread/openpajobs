@@ -10,7 +10,7 @@ export const GA_SNIPPET =
   `<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>` +
   `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>`;
 export const CACHE = "20261025c";
-export const JS_VERSION = "20261217a";
+export const JS_VERSION = "20261224a";
 export const DEFAULT_VALID_DAYS = 30;
 export const FEATURE_URL = "https://buy.stripe.com/7sY4gA1gg3X70W24PLd3i02";
 export const FEATURE_LABEL = "Feature your listing — $49 for 30 days";
@@ -241,6 +241,16 @@ export function firmSite(job) {
   }
   return null;
 }
+// applicantRegions holds state abbreviations, but a country-wide remote role may say "US" / "USA" /
+// "United States". Google's JobPosting spec wants a Country there; a State named "US" is rejected
+// ("Invalid object type for field applicantLocationRequirements").
+const US_COUNTRY_VALUES = new Set(["us", "usa", "u.s.", "u.s.a.", "united states", "united states of america"]);
+export function applicantLocationRequirement(r) {
+  const v = String(r ?? "").trim();
+  if (US_COUNTRY_VALUES.has(v.toLowerCase())) return { "@type": "Country", name: "USA" };
+  return { "@type": "State", name: STATES[v] || v };
+}
+
 export function buildJsonLd(job) {
   if (jsonLdSkipReason(job)) return null;
   const loc = parseLocation(job);
@@ -275,7 +285,7 @@ export function buildJsonLd(job) {
     ld.jobLocationType = "TELECOMMUTE";
     const regs = loc.applicantRegions.length ? loc.applicantRegions : [];
     ld.applicantLocationRequirements = regs.length
-      ? regs.map((r) => ({ "@type": "State", name: STATES[r] || r }))
+      ? regs.map(applicantLocationRequirement)
       : { "@type": "Country", name: "US" };
   }
   const sal = parseSalary(job.salary);
@@ -414,6 +424,13 @@ export function checkGoogleJobPosting(ld) {
   const remote = ld.jobLocationType === "TELECOMMUTE";
   if (!ld.jobLocation && !remote) p.push("missing jobLocation (and not TELECOMMUTE)");
   if (remote && !ld.applicantLocationRequirements) p.push("TELECOMMUTE without applicantLocationRequirements");
+  for (const a of [].concat(ld.applicantLocationRequirements || [])) {
+    const type = a && a["@type"];
+    if (type !== "Country" && type !== "State") p.push("applicantLocationRequirements bad @type " + type);
+    else if (type === "State" && US_COUNTRY_VALUES.has(String(a.name ?? "").trim().toLowerCase()))
+      p.push('applicantLocationRequirements State "' + a.name + '" is a country; use {"@type":"Country"}');
+    else if (!a.name) p.push("applicantLocationRequirements missing name");
+  }
   for (const pl of [].concat(ld.jobLocation || [])) {
     const a = pl.address || {};
     if (a.addressCountry !== "US") p.push("addressCountry != US");

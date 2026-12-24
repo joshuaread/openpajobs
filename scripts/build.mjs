@@ -12,7 +12,7 @@ import {
   missingRequired, extractJsonLd, checkGoogleJobPosting, isFeaturedNow, featuredProblems,
   loadCompanies, withCompanyLogo,
 } from "./lib/jobs.mjs";
-import { writeStatePages, injectStateLinks } from "./lib/states.mjs";
+import { writeStatePages, injectStateLinks, groupByState } from "./lib/states.mjs";
 import { loadSponsors, sponsorProblems, injectSponsors, injectSponsorPage, sponsorStats, PAGE_SLOTS } from "./lib/sponsors.mjs";
 
 const NOINDEX_IDS = new Set(["founding-placeholder"]);
@@ -40,6 +40,32 @@ export function renderRedirectPage(job, target) {
 </body>
 </html>
 `;
+}
+
+/**
+ * Expired listing kept at its URL as a noindex "closed" stub instead of a 404, so visitors and
+ * Google for Jobs clicks land on open roles. No JobPosting JSON-LD (Google accepts removing the
+ * markup as a way to expire a job) and never in the sitemap or board feed.
+ * Links: other open roles at the same firm, the state / remote pages the job belonged to, all jobs.
+ */
+export function renderClosedPage(job, active, stateSlugs) {
+  const firm = active
+    .filter((j) => j.company === job.company && j.id !== "founding-placeholder")
+    .sort((a, b) => (b.posted || "").localeCompare(a.posted || "") || a.id.localeCompare(b.id));
+  const shown = firm.slice(0, 10);
+  const groups = groupByState([job]).filter((g) => stateSlugs.has(g.slug));
+  const list = (items) => "<ul>\n" + items.map((x) => "    <li>" + x + "</li>").join("\n") + "\n  </ul>";
+  const parts = [];
+  if (shown.length) {
+    parts.push("  <p>Open roles at " + esc(job.company) + ":</p>");
+    parts.push("  " + list(shown.map((j) => '<a href="/jobs/' + esc(j.id) + '.html">' + esc(j.title) + "</a> — " + esc(j.location))));
+    if (firm.length > shown.length) parts.push('  <p>More roles are on the <a href="/#jobs">job board</a>.</p>');
+  }
+  if (groups.length) {
+    parts.push("  <p>" + groups.map((g) => '<a href="/jobs/' + esc(g.slug) + '/">' + (g.abbr ? esc(g.name) + " public adjuster jobs" : "Remote public adjuster jobs") + "</a>").join(" · ") + "</p>");
+  }
+  parts.push('  <p><a href="/#jobs">Browse all public adjuster jobs</a></p>');
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1" />\n  ' + GA_SNIPPET + '\n  <title>This position has closed — Open PA Jobs</title>\n  <meta name="robots" content="noindex, follow" />\n</head>\n<body>\n  <h1>This position has closed</h1>\n  <p>This listing is no longer on Open PA Jobs: ' + esc(job.title) + " at " + esc(job.company) + ".</p>\n" + parts.join("\n") + "\n</body>\n</html>\n";
 }
 
 /** Location filter options for the home board: Remote first, then states A–Z, each with its active-listing count. */
@@ -105,9 +131,15 @@ export function build({ root, now = new Date(), log = console.log } = {}) {
   // so old links land on the replacement posting instead of a 404. Never in the sitemap or board feed.
   const activeById = new Map(active.map((j) => [j.id, j]));
   const redirects = expired.filter((j) => j.redirectTo && activeById.has(j.redirectTo));
-  for (const j of expired) if (j.redirectTo && !activeById.has(j.redirectTo)) log(`redirect: ${j.id} -> ${j.redirectTo} skipped (target not active); page removed`);
+  for (const j of expired) if (j.redirectTo && !activeById.has(j.redirectTo)) log(`redirect: ${j.id} -> ${j.redirectTo} skipped (target not active); closed stub instead`);
   for (const j of redirects) keep.add(`${j.id}.html`);
   report.redirects = Object.fromEntries(redirects.map((j) => [j.id, j.redirectTo]));
+  // Other expired real listings keep their URL as a noindex closed stub (see renderClosedPage).
+  // The internal founding placeholder is not a job, so its page is still removed.
+  const redirectIds = new Set(redirects.map((j) => j.id));
+  const closed = expired.filter((j) => !redirectIds.has(j.id) && j.id !== "founding-placeholder");
+  for (const j of closed) keep.add(`${j.id}.html`);
+  report.closedPages = closed.map((j) => j.id);
   for (const f of fs.readdirSync(jobsDir).sort()) {
     if (f.endsWith(".html") && !keep.has(f)) { fs.unlinkSync(path.join(jobsDir, f)); report.removedPages.push(`jobs/${f}`); }
   }
@@ -124,8 +156,11 @@ export function build({ root, now = new Date(), log = console.log } = {}) {
 
   for (const j of redirects) fs.writeFileSync(path.join(jobsDir, `${j.id}.html`), renderRedirectPage(j, activeById.get(j.redirectTo)));
 
-  // --- state landing pages + state links in every static page footer and the home page ---
   const stateGroups = writeStatePages(root, active, withSponsors);
+  const stateSlugs = new Set(stateGroups.map((g) => g.slug));
+  for (const j of closed) fs.writeFileSync(path.join(jobsDir, `${j.id}.html`), renderClosedPage(j, active, stateSlugs));
+
+  // --- state landing pages + state links in every static page footer and the home page ---
   const stats = sponsorStats(active, stateGroups);
   report.sponsorStats = stats;
   report.statePages = stateGroups.map((g) => ({ url: `/jobs/${g.slug}/`, listings: g.jobs.length }));
