@@ -623,15 +623,17 @@ main { flex: 1; }
    v3 (Josh approved Dec 24, 1:16 PM CT): the band is deep navy/slate with gold header accents, and the
    Featured cards inside are elevated white (light) / slate (dark) cards with a gold border and left bar.
    v4 (Josh, Dec 24, 1:30 PM CT: "Any chance you could make the background a soft gold or a soft navy?"):
-   the band is soft navy with deep navy header text and a gold star; the Featured card has a soft gold tint. */
+   the band is soft navy with deep navy header text and a gold star; the Featured card has a soft gold tint.
+   v5 (Josh, Dec 24, 1:42 PM CT: "I want the dark navy and yes, that soft gold looks great."): the band and
+   gold header return to v3 (6eb9aed); the Featured card keeps the v4 soft gold tint (2007029). */
 :root, [data-theme="light"] {
-  --feat-band-bg: linear-gradient(160deg, #eef3fb 0%, #e6eef9 100%);
-  --feat-band-border: #cbd8ee;
-  --feat-accent: #1e3a5f;
-  --feat-star: #b45309;
+  --feat-band-bg: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+  --feat-band-border: #1e293b;
+  --feat-accent: #fbbf24;
+  --feat-star: #fbbf24;
   --feat-card-bg: linear-gradient(180deg, #fffdf6 0%, #fefcf3 100%);
   --feat-card-border: #d9a514;
-  --feat-card-shadow: 0 1px 2px rgba(30, 58, 95, 0.06), 0 8px 22px rgba(30, 58, 95, 0.10);
+  --feat-card-shadow: 0 2px 4px rgba(2, 6, 23, 0.18), 0 12px 28px rgba(2, 6, 23, 0.28);
   --feat-badge-bg: #b45309;
   --feat-badge-ink: #ffffff;
   --feat-muted: #52627a;
@@ -640,8 +642,8 @@ main { flex: 1; }
   --feat-pay-border: #fcd34d;
 }
 [data-theme="dark"] {
-  --feat-band-bg: linear-gradient(160deg, #162033 0%, #1b2840 100%);
-  --feat-band-border: #2e4266;
+  --feat-band-bg: linear-gradient(160deg, #0a0f1a 0%, #131c2b 100%);
+  --feat-band-border: rgba(251, 191, 36, 0.28);
   --feat-accent: #fbbf24;
   --feat-star: #fbbf24;
   --feat-card-bg: linear-gradient(180deg, #23242a 0%, #1e2430 100%);
