@@ -615,3 +615,98 @@ main { flex: 1; }
 }
 
 [data-theme="dark"] .ch-logo img { background: #fff; border-radius: 6px; padding: 3px 6px; }
+/* ---------- Featured roles: own tinted section at the top of the board (Josh, Dec 24, 2026) ----------
+   Root cause of the invisible Featured styling: styles.css sets .job-featured { border-color }, but
+   board-b.css (imported by board.css, loaded after styles.css) re-declares .job { border: 1px solid ... },
+   and that shorthand resets border-color. polish.css loads last, so the Featured styles live here.
+   Cards use the board's real class .job.job-featured; main.js wraps Featured cards in .featured-section. */
+:root, [data-theme="light"] {
+  --feat-section-bg: #fffbeb;
+  --feat-section-border: #fcd34d;
+  --feat-card-bg: linear-gradient(180deg, #fffdf5 0%, #fff7d6 100%);
+  --feat-card-border: #d97706;
+  --feat-card-shadow: 0 1px 2px rgba(146, 64, 14, 0.08), 0 8px 24px rgba(217, 119, 6, 0.16);
+  --feat-accent: #92400e;
+  --feat-badge-bg: #b45309;
+  --feat-badge-ink: #ffffff;
+  --feat-muted: #52627a;
+}
+[data-theme="dark"] {
+  --feat-section-bg: #1f1a10;
+  --feat-section-border: rgba(251, 191, 36, 0.38);
+  --feat-card-bg: linear-gradient(180deg, #332b18 0%, #2a2416 100%);
+  --feat-card-border: #f59e0b;
+  --feat-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(245, 158, 11, 0.14);
+  --feat-accent: #fbbf24;
+  --feat-badge-bg: #fbbf24;
+  --feat-badge-ink: #1c1917;
+  --feat-muted: #b8c2cf;
+}
+
+.featured-section {
+  background: var(--feat-section-bg);
+  border: 1px solid var(--feat-section-border);
+  border-radius: calc(var(--radius-lg, 14px) + 4px);
+  padding: 1.1rem 1.15rem 1.2rem;
+  margin: 0 0 2rem;
+}
+.featured-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin: 0 0.15rem 0.9rem;
+}
+.featured-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--feat-accent);
+}
+.featured-section-title::before {
+  content: "";
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.featured-section-pin {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--feat-accent);
+}
+.featured-section .jobs-group { gap: 0.9rem; }
+
+/* Distinct Featured card: warm tinted background, gold accent border and a gold left bar. */
+.job.job-featured,
+.job.job-featured:hover {
+  background: var(--feat-card-bg);
+  border-color: var(--feat-card-border);
+  box-shadow: var(--feat-card-shadow), inset 4px 0 0 var(--feat-card-border);
+}
+.job.job-featured { padding-left: calc(1.45rem + 4px); }
+.job.job-featured .job-sub,
+.job.job-featured .job-date { color: var(--feat-muted); }
+.job.job-featured .job-aside { border-top-color: var(--feat-section-border); }
+.job-badge.is-featured {
+  color: var(--feat-badge-ink);
+  background: var(--feat-badge-bg);
+}
+.jobs-label.jobs-label-all { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .job.job-featured { padding-left: calc(1.2rem + 4px); }
+  .featured-section { padding: 0.95rem 0.8rem 0.9rem; }
+}
+@media (max-width: 640px) {
+  .job.job-featured { padding-left: calc(1.1rem + 4px); }
+  .featured-section { margin-left: -0.35rem; margin-right: -0.35rem; }
+}

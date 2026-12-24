@@ -1,8 +1,9 @@
 // Featured preview pages for employer outreach: /feature/<job.id>.html
 // One noindex page per active listing. It shows the listing's real board card as it looks now and the
-// same card with the board's real Featured styling, the Featured benefits, and one $49 Stripe button.
+// same card inside the board's real "Featured roles" top section, the Featured benefits, and one $49 Stripe button.
 // Cards use the same markup as renderJobCard() in main.js (classes .job / .job-featured, .job-mark,
-// .job-badge.is-featured), so the site's own CSS styles them exactly like the homepage board.
+// .job-badge.is-featured), and the Featured block uses the same .featured-section wrapper as render() in
+// main.js, so the site's own CSS styles them exactly like the homepage board.
 // The posted-age text depends on the visitor's clock, so the build leaves it empty and a small inline
 // script fills it with main.js's relativeTime(); pages therefore only change when the listing changes.
 import fs from "node:fs";
@@ -82,6 +83,9 @@ const PAGE_CSS = `
 .fp-note{margin:0 0 .6rem;font-size:.9rem;color:var(--muted,inherit)}
 .fp-note.is-featured{color:var(--featured-ink);font-weight:600}
 .fp-panel .jobs-group{display:grid;gap:0}
+.fp-panel .featured-section{margin-bottom:.75rem}
+.fp-all-label{margin:.9rem 0 .3rem}
+.fp-above{margin:0}
 .fp-gets{margin:2.25rem 0 1.5rem;padding:1.25rem 1.4rem;border:1px solid var(--line);border-radius:var(--radius-lg,14px);background:var(--panel)}
 .fp-gets h2{font-size:1.1rem;margin:0 0 .6rem}
 .fp-gets ul{margin:0;padding-left:1.2rem}
@@ -93,11 +97,27 @@ const PAGE_CSS = `
 `;
 
 // Mirrors relativeTime() in main.js.
+/** The board's "Featured roles" top section, mirroring render() in main.js. */
+export function renderFeaturedSection(cardsHtml) {
+  return (
+    '<section class="featured-section" aria-labelledby="featured-roles-title">' +
+    '<div class="featured-section-head">' +
+    '<h2 class="featured-section-title" id="featured-roles-title">Featured roles</h2>' +
+    '<span class="featured-section-pin">Pinned at the top</span>' +
+    "</div>" +
+    '<div class="jobs-group">' + cardsHtml + "</div>" +
+    "</section>"
+  );
+}
+
 const AGE_SCRIPT = `(function(){function rt(iso){if(!iso)return "";var p=new Date(iso+(String(iso).length<=10?"T12:00:00":""));if(isNaN(p.getTime()))return "";var d=Date.now()-p.getTime();if(d<0)d=0;var n=Math.floor(d/86400000);if(n===0)return "Today";if(n===1)return "1d ago";if(n<30)return n+"d ago";var m=Math.floor(n/30);if(m<12)return m+"mo ago";return Math.floor(m/12)+"y ago";}document.querySelectorAll("[data-posted]").forEach(function(el){el.textContent=rt(el.getAttribute("data-posted"));});})();`;
 
-export function renderFeaturePreview(job, now = new Date()) {
+export function renderFeaturePreview(job, now = new Date(), regularCount = null) {
   const id = job.id;
   const nowFeatured = isFeaturedNow(job, now);
+  const aboveText = Number.isInteger(regularCount) && regularCount > 0
+    ? `Sits above all ${regularCount} regular listings on the board.`
+    : "Sits above every regular listing on the board.";
   const title = `Preview Featured listing for ${job.company}`;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -124,7 +144,7 @@ export function renderFeaturePreview(job, now = new Date()) {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=20260926m" />
   <link rel="stylesheet" href="/board.css?v=20260926m" />
-  <link rel="stylesheet" href="/polish.css?v=20261025c" />
+  <link rel="stylesheet" href="/polish.css?v=20261224c" />
   <style>${PAGE_CSS}</style>
 </head>
 <body>
@@ -155,18 +175,20 @@ export function renderFeaturePreview(job, now = new Date()) {
       <section class="fp-panel" aria-labelledby="fp-now">
         <h2 id="fp-now">Your listing right now</h2>
         <p class="fp-note">${nowFeatured ? "Currently Featured, pinned at the top of Open PA Jobs." : "Shown with the regular listings on the board."}</p>
-        <div class="jobs-group">${renderBoardCard(job, nowFeatured)}</div>
+        ${nowFeatured ? renderFeaturedSection(renderBoardCard(job, true)) : `<div class="jobs-group">${renderBoardCard(job, false)}</div>`}
       </section>
       <section class="fp-panel" aria-labelledby="fp-featured">
         <h2 id="fp-featured">Your listing as Featured</h2>
-        <p class="fp-note is-featured">Pinned at the top of Open PA Jobs, above every regular listing, with a Featured badge.</p>
-        <div class="jobs-group">${renderBoardCard(job, true)}</div>
+        <p class="fp-note is-featured">Its own Featured roles section at the top of Open PA Jobs, with a highlighted background and a Featured badge.</p>
+        ${renderFeaturedSection(renderBoardCard(job, true))}
+        <p class="jobs-label jobs-label-all fp-all-label">All open roles</p>
+        <p class="fp-note fp-above">${esc(aboveText)}</p>
       </section>
     </div>
     <section class="fp-gets" aria-labelledby="fp-gets-h">
       <h2 id="fp-gets-h">Here's what you get</h2>
       <ul>
-        <li>Pinned to the top of Open PA Jobs for 30 days with a Featured badge.</li>
+        <li>Its own highlighted Featured roles section at the top of Open PA Jobs for 30 days, with a Featured badge.</li>
         <li>One-time $49 payment. No subscription; your listing drops back to a regular free listing automatically after 30 days.</li>
         <li>Full refund within 7 days if your listing gets zero apply clicks.</li>
       </ul>
@@ -197,9 +219,12 @@ export function writeFeaturePreviews(root, active, now = new Date()) {
   for (const f of fs.readdirSync(dir).sort()) {
     if (f.endsWith(".html") && !keep.has(f)) { fs.unlinkSync(path.join(dir, f)); removed.push(`${FEATURE_DIR}/${f}`); }
   }
+  const featuredActive = jobs.filter((j) => isFeaturedNow(j, now)).length;
   for (const j of jobs) {
     const fp = path.join(dir, `${j.id}.html`);
-    const html = renderFeaturePreview(j, now);
+    // Regular listings below the Featured section: every other active listing that is not Featured now.
+    const regularCount = jobs.length - featuredActive - (isFeaturedNow(j, now) ? 0 : 1);
+    const html = renderFeaturePreview(j, now, regularCount);
     if (!fs.existsSync(fp) || fs.readFileSync(fp, "utf8") !== html) fs.writeFileSync(fp, html);
   }
   return { written: jobs.length, removed };

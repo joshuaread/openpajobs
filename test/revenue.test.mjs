@@ -169,3 +169,78 @@ test("feature preview card markup matches main.js renderJobCard classes", () => 
     assert.ok(js.includes(s), "main.js has " + s);
   }
 });
+
+// ---------- 5. Featured roles top section and tinted Featured cards (Josh, Dec 24, 2026) ----------
+const FEATURED_SECTION_OPEN =
+  '<section class="featured-section" aria-labelledby="featured-roles-title"><div class="featured-section-head">' +
+  '<h2 class="featured-section-title" id="featured-roles-title">Featured roles</h2><span class="featured-section-pin">Pinned at the top</span></div><div class="jobs-group">';
+
+test("main.js: Featured listings render inside the Featured roles top section; the section only exists when a Featured listing does", () => {
+  const js = fs.readFileSync(path.join(ROOT, "main.js"), "utf8");
+  assert.ok(js.includes("'<section class=\"featured-section\" aria-labelledby=\"featured-roles-title\">' +"));
+  assert.ok(js.includes("'<h2 class=\"featured-section-title\" id=\"featured-roles-title\">Featured roles</h2>' +"));
+  assert.ok(js.includes("'<span class=\"featured-section-pin\">Pinned at the top</span>' +"));
+  // section is emitted only inside `if (featured.length)`, and the regular list gets its own heading below it
+  assert.match(js, /if \(featured\.length\) \{\s*(\/\/[^\n]*\n\s*)?html \+=\s*'<section class="featured-section"/);
+  assert.match(js, /if \(rest\.length\) \{\s*if \(featured\.length\) \{\s*html \+= '<p class="jobs-label jobs-label-all">All open roles<\/p>';/);
+  assert.doesNotMatch(js, /<p class="jobs-label">Featured<\/p>/);
+  assert.ok(js.includes('(featured ? " job-featured" : "")'));
+});
+
+test("polish.css (loaded last) gives Featured cards a distinct tinted background and accent border in light and dark mode", () => {
+  const css = fs.readFileSync(path.join(ROOT, "polish.css"), "utf8");
+  const rule = css.match(/\.job\.job-featured,\s*\.job\.job-featured:hover \{([^}]*)\}/);
+  assert.ok(rule, "featured card rule");
+  assert.match(rule[1], /background: var\(--feat-card-bg\)/);
+  assert.match(rule[1], /border-color: var\(--feat-card-border\)/);
+  for (const v of ["--feat-card-bg", "--feat-card-border", "--feat-section-bg", "--feat-badge-bg"]) {
+    assert.equal((css.match(new RegExp(v + ":", "g")) || []).length, 2, v + " defined for light and dark");
+  }
+  assert.match(css, /\.featured-section \{[^}]*background: var\(--feat-section-bg\)/);
+  assert.match(css, /\.job-badge\.is-featured \{[^}]*background: var\(--feat-badge-bg\)/);
+  assert.doesNotMatch(css.slice(css.indexOf("Featured roles: own tinted section")), /!important/);
+  // root cause stays documented: board-b.css re-declares the .job border shorthand after styles.css
+  assert.match(fs.readFileSync(path.join(ROOT, "board-b.css"), "utf8"), /\.job \{[^}]*border: 1px solid var\(--line\)/);
+});
+
+test("every page loads the bumped polish.css and main.js versions", () => {
+  const v = fs.readFileSync(path.join(ROOT, "scripts", "lib", "jobs.mjs"), "utf8").match(/JS_VERSION = "([^"]+)"/)[1];
+  const files = [
+    ...fs.readdirSync(ROOT).filter((f) => f.endsWith(".html")),
+    ...fs.readdirSync(path.join(ROOT, "locations")).filter((f) => f.endsWith(".html")).map((f) => "locations/" + f),
+    ...fs.readdirSync(path.join(ROOT, "jobs")).filter((f) => f.endsWith(".html")).map((f) => "jobs/" + f),
+    ...fs.readdirSync(path.join(ROOT, "feature")).filter((f) => f.endsWith(".html")).map((f) => "feature/" + f),
+  ];
+  let checked = 0;
+  for (const f of files) {
+    const h = fs.readFileSync(path.join(ROOT, f), "utf8");
+    for (const m of h.matchAll(/polish\.css\?v=([^"]+)"/g)) { assert.equal(m[1], "20261224c", f); checked++; }
+    for (const m of h.matchAll(/main\.js\?v=([^"]+)"/g)) assert.equal(m[1], v, f);
+  }
+  assert.ok(checked > 300, "checked " + checked);
+});
+
+test("feature previews: Featured block uses the board's real Featured roles section, tinted card and regular-count cue", () => {
+  const feed = JSON.parse(fs.readFileSync(path.join(ROOT, "jobs.active.json"), "utf8"));
+  const featuredNow = feed.filter((j) => j.featured === true).length;
+  for (const j of feed) {
+    const h = fs.readFileSync(path.join(ROOT, "feature", j.id + ".html"), "utf8");
+    const block = h.slice(h.indexOf('aria-labelledby="fp-featured"'), h.indexOf('class="fp-gets"'));
+    assert.ok(block.includes(FEATURED_SECTION_OPEN + '<article class="job job-featured">'), j.id);
+    assert.ok(block.includes('<p class="jobs-label jobs-label-all fp-all-label">All open roles</p>'), j.id);
+    const regular = feed.length - featuredNow - (j.featured === true ? 0 : 1);
+    assert.ok(block.includes(`Sits above all ${regular} regular listings on the board.`), j.id);
+    const nowBlock = h.slice(h.indexOf('aria-labelledby="fp-now"'), h.indexOf('aria-labelledby="fp-featured"'));
+    if (j.featured !== true) assert.doesNotMatch(nowBlock, /featured-section/, j.id);
+    assert.match(h, /<meta name="robots" content="noindex, nofollow" \/>/, j.id);
+    assert.ok(h.includes(`href="https://buy.stripe.com/7sY4gA1gg3X70W24PLd3i02?client_reference_id=${j.id}"`), j.id);
+  }
+  // the preview's section markup is the same string main.js builds
+  const js = fs.readFileSync(path.join(ROOT, "main.js"), "utf8");
+  const lib = fs.readFileSync(path.join(ROOT, "scripts", "lib", "feature-preview.mjs"), "utf8");
+  for (const s of ['<section class="featured-section" aria-labelledby="featured-roles-title">', '<div class="featured-section-head">',
+    '<h2 class="featured-section-title" id="featured-roles-title">Featured roles</h2>', '<span class="featured-section-pin">Pinned at the top</span>']) {
+    assert.ok(js.includes("'" + s + "'"), "main.js " + s);
+    assert.ok(lib.includes("'" + s + "'"), "feature-preview " + s);
+  }
+});

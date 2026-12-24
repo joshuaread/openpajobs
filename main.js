@@ -284,13 +284,19 @@
     });
     var html = "";
     if (featured.length) {
-      html += '<p class="jobs-label">Featured</p>';
-      html += '<div class="jobs-group">' + featured.map(renderJobCard).join("") + "</div>";
+      // Paid Featured listings sit in their own tinted "Featured roles" section above the regular list (polish.css).
+      html +=
+        '<section class="featured-section" aria-labelledby="featured-roles-title">' +
+        '<div class="featured-section-head">' +
+        '<h2 class="featured-section-title" id="featured-roles-title">Featured roles</h2>' +
+        '<span class="featured-section-pin">Pinned at the top</span>' +
+        "</div>" +
+        '<div class="jobs-group">' + featured.map(renderJobCard).join("") + "</div>" +
+        "</section>";
     }
     if (rest.length) {
       if (featured.length) {
-        html += '<div class="section-wave" aria-hidden="true"></div>';
-        html += '<p class="jobs-label">All jobs</p>';
+        html += '<p class="jobs-label jobs-label-all">All open roles</p>';
       }
       html += '<div class="jobs-group">' + rest.map(renderJobCard).join("") + "</div>";
     }
