@@ -114,3 +114,58 @@ test("expired listings render noindex closed stubs with links to open roles, nev
   build({ root: dir, now: new Date(), log: quiet });
   assert.equal(snap(), a);
 });
+
+// ---------- 4. Featured preview pages for employer outreach (/feature/<id>.html) ----------
+test("feature previews: one noindex page per active listing with both cards, exact Stripe link, none in sitemap, stale pages removed", () => {
+  const dir = sandbox();
+  const r = build({ root: dir, now: new Date(), log: quiet });
+  const ids = activeIds(dir);
+  const files = fs.readdirSync(path.join(dir, "feature")).filter((f) => f.endsWith(".html")).sort();
+  assert.equal(r.featurePreviews, ids.length);
+  assert.deepEqual(files, ids.map((id) => id + ".html").sort());
+  const sm = fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8");
+  assert.doesNotMatch(sm, /\/feature\//);
+  const feed = JSON.parse(fs.readFileSync(path.join(dir, "jobs.active.json"), "utf8"));
+  for (const j of feed) {
+    const h = fs.readFileSync(path.join(dir, "feature", j.id + ".html"), "utf8");
+    assert.match(h, /<meta name="robots" content="noindex, nofollow" \/>/, j.id);
+    assert.equal(extractJsonLd(h).length, 0, j.id);
+    assert.doesNotMatch(h, /JobPosting/, j.id);
+    assert.ok(h.includes(`href="https://buy.stripe.com/7sY4gA1gg3X70W24PLd3i02?client_reference_id=${j.id}"`), j.id + " stripe link");
+    assert.ok(h.includes(`data-job-id="${j.id}"`), j.id);
+    assert.ok(h.includes(`href="/jobs/${j.id}.html">No thanks, keep my free listing</a>`), j.id);
+    // real board card markup: one regular card and one card with the board's Featured class + badge
+    assert.equal((h.match(/<article class="job">/g) || []).length, j.featured === true ? 0 : 1, j.id);
+    assert.ok((h.match(/<article class="job job-featured">/g) || []).length >= 1, j.id);
+    assert.ok(h.includes('<span class="job-badge is-featured">Featured</span>'), j.id);
+    if (j.logo) assert.ok(h.includes(`<img src="${j.logo}" alt="" />`), j.id + " logo");
+    assert.doesNotMatch(h, /<form/i, j.id);
+  }
+  // the 4 outreach listings
+  for (const id of ["swift-public-adjusters-licensed-pa-sales-denver-co", "shoreline-pa-producing-public-adjuster-florida",
+    "crestview-pa-public-adjusters-ny-nj-pa-tx-fl", "gavnat-sales-public-adjuster-colorado"]) {
+    assert.ok(ids.includes(id), id + " active");
+    assert.ok(fs.existsSync(path.join(dir, "feature", id + ".html")), id);
+  }
+  // stale preview for a listing that is no longer active is removed on the next build
+  fs.writeFileSync(path.join(dir, "feature", "metro-4457368009-nationwide.html"), "stale");
+  fs.writeFileSync(path.join(dir, "feature", "gone-listing.html"), "stale");
+  const r2 = build({ root: dir, now: new Date(), log: quiet });
+  assert.ok(!fs.existsSync(path.join(dir, "feature", "metro-4457368009-nationwide.html")));
+  assert.ok(!fs.existsSync(path.join(dir, "feature", "gone-listing.html")));
+  assert.ok(r2.removedPages.includes("feature/gone-listing.html"));
+  assert.equal(fs.readdirSync(path.join(dir, "feature")).length, ids.length);
+  // idempotent
+  const snap = () => fs.readdirSync(path.join(dir, "feature")).sort().map((f) => f + fs.readFileSync(path.join(dir, "feature", f), "utf8")).join("\n");
+  const a = snap();
+  build({ root: dir, now: new Date(), log: quiet });
+  assert.equal(snap(), a);
+});
+
+test("feature preview card markup matches main.js renderJobCard classes", () => {
+  const js = fs.readFileSync(path.join(ROOT, "main.js"), "utf8");
+  for (const s of [`'<article class="job' +`, '(featured ? " job-featured" : "")', '<span class="job-badge is-featured">Featured</span>',
+    '<div class="job-mark has-logo" aria-hidden="true"><img src="', '<span class="job-company">', '<div class="job-aside">']) {
+    assert.ok(js.includes(s), "main.js has " + s);
+  }
+});

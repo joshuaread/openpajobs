@@ -562,7 +562,8 @@
       });
     }).catch(function () {});
   }
-  if (document.querySelector("[data-job-id]")) track("listing_view", pageJobParams());
+  // Featured preview pages carry data-job-id so featured_click names the listing, but an employer viewing the preview is not a listing view.
+  if (document.querySelector("[data-job-id]") && !document.querySelector("[data-feature-preview]")) track("listing_view", pageJobParams());
   // thanks-featured.html: count a purchase only when Stripe sent the buyer back with its checkout session id
   // (?session_id=cs_...), once per session id. Any other visit to the page is a plain view, not a purchase.
   if (document.querySelector('[data-ga-event="featured_purchase"]')) {

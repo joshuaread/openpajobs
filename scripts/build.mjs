@@ -14,6 +14,7 @@ import {
 } from "./lib/jobs.mjs";
 import { writeStatePages, injectStateLinks, groupByState } from "./lib/states.mjs";
 import { loadSponsors, sponsorProblems, injectSponsors, injectSponsorPage, sponsorStats, PAGE_SLOTS } from "./lib/sponsors.mjs";
+import { writeFeaturePreviews } from "./lib/feature-preview.mjs";
 
 const NOINDEX_IDS = new Set(["founding-placeholder"]);
 
@@ -164,6 +165,11 @@ export function build({ root, now = new Date(), log = console.log } = {}) {
   const stats = sponsorStats(active, stateGroups);
   report.sponsorStats = stats;
   report.statePages = stateGroups.map((g) => ({ url: `/jobs/${g.slug}/`, listings: g.jobs.length }));
+
+  // --- Featured preview pages for employer outreach: /feature/<id>.html, noindex, never in the sitemap ---
+  const previews = writeFeaturePreviews(root, active, now);
+  report.featurePreviews = previews.written;
+  report.removedPages.push(...previews.removed);
 
   // --- public feed for the client-side board (expired jobs never reach the browser) ---
   // Each job gets `locs` (state abbrs and/or "remote", same grouping as the state pages) for the home Location filter.
