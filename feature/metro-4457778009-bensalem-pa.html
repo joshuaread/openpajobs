@@ -23,27 +23,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=20260926m" />
   <link rel="stylesheet" href="/board.css?v=20260926m" />
-  <link rel="stylesheet" href="/polish.css?v=20261224c" />
+  <link rel="stylesheet" href="/polish.css?v=20261224d" />
   <style>
 .fp-main{max-width:var(--max,1080px);margin:0 auto;padding:2rem 1.35rem 3.5rem}
 .fp-main h1{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.2;margin:0 0 .5rem}
 .fp-lede{margin:0 0 2rem;color:var(--muted,inherit);font-size:1.05rem}
-.fp-compare{display:grid;gap:1.75rem}
+.fp-layout{display:grid;gap:1.75rem;align-items:start}
+.fp-compare{display:grid;gap:1.75rem;min-width:0}
 .fp-panel h2{font-size:1rem;margin:0 0 .35rem}
 .fp-note{margin:0 0 .6rem;font-size:.9rem;color:var(--muted,inherit)}
-.fp-note.is-featured{color:var(--featured-ink);font-weight:600}
+.fp-note.is-featured{color:var(--ink-secondary,inherit);font-weight:600}
 .fp-panel .jobs-group{display:grid;gap:0}
 .fp-panel .featured-section{margin-bottom:.75rem}
 .fp-all-label{margin:.9rem 0 .3rem}
-.fp-above{margin:0}
-.fp-gets{margin:2.25rem 0 1.5rem;padding:1.25rem 1.4rem;border:1px solid var(--line);border-radius:var(--radius-lg,14px);background:var(--panel)}
-.fp-gets h2{font-size:1.1rem;margin:0 0 .6rem}
-.fp-gets ul{margin:0;padding-left:1.2rem}
-.fp-gets li{margin:.35rem 0}
-.fp-actions{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
-.fp-actions .btn{font-size:1.1rem;padding:.9rem 1.6rem}
-.fp-decline{font-size:.95rem;color:var(--muted,inherit);text-decoration:underline}
-@media (max-width:520px){.fp-actions .btn{width:100%;text-align:center}}
+.fp-above{margin:0 0 .6rem}
+.fp-context .job{opacity:.55;filter:saturate(.35)}
+.fp-context .job a{pointer-events:none}
+.fp-checkout{padding:1.25rem 1.3rem 1.35rem;border:1px solid var(--line);border-radius:var(--radius-lg,14px);background:var(--panel);box-shadow:var(--shadow)}
+.fp-price{margin:0 0 .2rem;font-size:1.9rem;font-weight:700;line-height:1.1;color:var(--ink)}
+.fp-price-terms{margin:0 0 1rem;font-size:.9rem;color:var(--muted,inherit)}
+.fp-checkout h2{font-size:1.05rem;margin:0 0 .5rem}
+.fp-checkout ul{margin:0 0 1.15rem;padding-left:1.2rem;font-size:.93rem}
+.fp-checkout li{margin:.4rem 0}
+.fp-checkout .btn{display:flex;width:100%;font-size:1.05rem;padding:.9rem 1.2rem;text-align:center}
+.fp-decline{display:block;margin-top:.85rem;text-align:center;font-size:.95rem;color:var(--muted,inherit);text-decoration:underline}
+/* The preview column is narrower than the board, so its cards always use the board's own narrow-screen card layout (board-b.css <=860px). */
+.fp-panel .job{grid-template-columns:auto 1fr;grid-template-areas:"mark body" "mark tags" "aside aside";gap:.85rem 1rem;padding:1.25rem 1.2rem}
+.fp-panel .job.job-featured{grid-template-areas:"mark body" "mark tags" "aside aside" "actions actions";padding-left:calc(1.2rem + 4px)}
+.fp-panel .job-mark{grid-area:mark;align-self:start}
+.fp-panel .job-body{grid-area:body}
+.fp-panel .job-tags{grid-area:tags;justify-content:flex-start;max-width:none}
+.fp-panel .job-aside{grid-area:aside;flex-direction:row;align-items:center;justify-content:space-between;width:100%;min-width:0;margin-top:.25rem;padding-top:.65rem;border-top:1px solid var(--line)}
+.fp-panel .job-featured-actions{grid-area:actions}
+@media (min-width:960px){.fp-layout{grid-template-columns:minmax(0,1fr) 320px;gap:2rem}.fp-checkout{position:sticky;top:5.25rem}}
 </style>
 </head>
 <body>
@@ -70,6 +82,7 @@
   <main class="fp-main" data-feature-preview data-job-id="metro-4457778009-bensalem-pa" data-company="Metro Public Adjustment">
     <h1>Preview Featured listing for Metro Public Adjustment</h1>
     <p class="fp-lede">Public Adjuster Apprentice – Bensalem, PA. See how your listing looks on Open PA Jobs today, and how it would look Featured.</p>
+    <div class="fp-layout">
     <div class="fp-compare">
       <section class="fp-panel" aria-labelledby="fp-now">
         <h2 id="fp-now">Your listing right now</h2>
@@ -78,27 +91,29 @@
       </section>
       <section class="fp-panel" aria-labelledby="fp-featured">
         <h2 id="fp-featured">Your listing as Featured</h2>
-        <p class="fp-note is-featured">Its own Featured roles section at the top of Open PA Jobs, with a highlighted background and a Featured badge.</p>
-        <section class="featured-section" aria-labelledby="featured-roles-title"><div class="featured-section-head"><h2 class="featured-section-title" id="featured-roles-title">Featured roles</h2><span class="featured-section-pin">Pinned at the top</span></div><div class="jobs-group"><article class="job job-featured"><div class="job-mark has-logo" aria-hidden="true"><img src="/logos/companies/metro-public-adjustment.png" alt="" /></div><div class="job-body"><h3 class="job-title"><a href="/jobs/metro-4457778009-bensalem-pa.html">Public Adjuster Apprentice – Bensalem, PA</a></h3><div class="job-sub"><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="job-company">Metro Public Adjustment</span></span><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Bensalem, PA</span></span></div></div><div class="job-tags"><span class="tag">PENNSYLVANIA</span><span class="tag">APPRENTICE</span><span class="tag">ENTRY-LEVEL</span></div><div class="job-aside"><span class="job-badge is-featured">Featured</span><span class="job-type">APPRENTICE</span><span class="job-date"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-posted="2026-10-19"></span></span></div></article></div></section>
+        <p class="fp-note is-featured">Its own Featured roles section at the top of Open PA Jobs, with a direct Apply now button.</p>
+        <section class="featured-section" aria-labelledby="featured-roles-title"><div class="featured-section-head"><h2 class="featured-section-title" id="featured-roles-title">Featured roles</h2><span class="featured-section-pin">Pinned at the top</span></div><div class="jobs-group"><article class="job job-featured"><div class="job-mark has-logo" aria-hidden="true"><img src="/logos/companies/metro-public-adjustment.png" alt="" /></div><div class="job-body"><h3 class="job-title"><a href="/jobs/metro-4457778009-bensalem-pa.html">Public Adjuster Apprentice – Bensalem, PA</a></h3><p class="job-featured-snippet">Training provided; no public adjusting experience required. Posted by Metro Public Adjustment.</p><div class="job-sub"><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="job-company">Metro Public Adjustment</span></span><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Bensalem, PA</span></span></div></div><div class="job-tags"><span class="tag">PENNSYLVANIA</span><span class="tag">APPRENTICE</span><span class="tag">ENTRY-LEVEL</span></div><div class="job-aside"><span class="job-badge is-featured">Featured</span><span class="job-type">APPRENTICE</span><span class="job-date"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-posted="2026-10-19"></span></span></div><div class="job-featured-actions"><a class="btn btn-primary job-apply-featured" href="https://job-boards.greenhouse.io/metropublicadjustment/jobs/4457778009" target="_blank" rel="noopener noreferrer" data-job-id="metro-4457778009-bensalem-pa" data-company="Metro Public Adjustment">Apply now <span aria-hidden="true">→</span></a></div></article></div></section>
         <p class="jobs-label jobs-label-all fp-all-label">All open roles</p>
         <p class="fp-note fp-above">Sits above all 183 regular listings on the board.</p>
+        <div class="jobs-group fp-context" inert><article class="job"><div class="job-mark has-logo" aria-hidden="true"><img src="/logos/companies/gavnat-public-insurance-adjusters.png" alt="" /></div><div class="job-body"><h3 class="job-title"><a href="/jobs/gavnat-client-relations-account-executive-colorado.html">Client Relations – Account Executive</a></h3><div class="job-sub"><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="job-company">Gavnat Public Insurance Adjusters</span></span><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Colorado (Denver metro and surrounding markets)</span></span></div></div><div class="job-tags"><span class="tag">COLORADO</span><span class="tag">DENVER</span><span class="tag">BUSINESS-DEVELOPMENT</span><span class="tag">CLIENT-RELATIONS</span><span class="tag">FULL-TIME</span></div><div class="job-aside"><span class="job-type">BUSINESS DEVELOPMENT</span><span class="job-date"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-posted="2026-12-22"></span></span></div></article><article class="job"><div class="job-mark has-logo" aria-hidden="true"><img src="/logos/companies/gavnat-public-insurance-adjusters.png" alt="" /></div><div class="job-body"><h3 class="job-title"><a href="/jobs/gavnat-sales-public-adjuster-colorado.html">Sales - Public Adjuster</a></h3><div class="job-sub"><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="job-company">Gavnat Public Insurance Adjusters</span></span><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Colorado (Denver metro and surrounding markets)</span></span></div></div><div class="job-tags"><span class="tag">COLORADO</span><span class="tag">DENVER</span><span class="tag">SALES</span><span class="tag">FULL-TIME</span><span class="tag">COMMISSION</span></div><div class="job-aside"><span class="job-type">SALES</span><span class="job-date"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-posted="2026-12-21"></span></span></div></article><article class="job"><div class="job-mark has-logo" aria-hidden="true"><img src="/logos/companies/shoreline-public-adjusters.png" alt="" /></div><div class="job-body"><h3 class="job-title"><a href="/jobs/shoreline-pa-producing-public-adjuster-florida.html">Producing Public Adjuster - Florida</a></h3><div class="job-sub"><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="job-company">Shoreline Public Adjusters, LLC</span></span><span class="job-sub-item"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Florida</span></span></div></div><div class="job-tags"><span class="tag">FLORIDA</span><span class="tag">LICENSED</span><span class="tag">1099</span><span class="tag">CONTINGENCY</span><span class="tag">REMOTE</span></div><div class="job-aside"><span class="job-type">LICENSED PA</span><span class="job-date"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-posted="2026-12-19"></span></span></div></article></div>
       </section>
     </div>
-    <section class="fp-gets" aria-labelledby="fp-gets-h">
+    <aside class="fp-checkout" aria-labelledby="fp-gets-h">
+      <p class="fp-price">$49</p>
+      <p class="fp-price-terms">One-time · 30 days</p>
       <h2 id="fp-gets-h">Here's what you get</h2>
       <ul>
-        <li>Its own highlighted Featured roles section at the top of Open PA Jobs for 30 days, with a Featured badge.</li>
+        <li>Your own dark, highlighted Featured roles section pinned at the top of Open PA Jobs for 30 days, with a direct Apply now button.</li>
         <li>One-time $49 payment. No subscription; your listing drops back to a regular free listing automatically after 30 days.</li>
         <li>Full refund within 7 days if your listing gets zero apply clicks.</li>
       </ul>
-    </section>
-    <div class="fp-actions">
       <a class="btn btn-primary" id="fp-buy" href="https://buy.stripe.com/7sY4gA1gg3X70W24PLd3i02?client_reference_id=metro-4457778009-bensalem-pa">Feature this listing — $49</a>
       <a class="fp-decline" href="/jobs/metro-4457778009-bensalem-pa.html">No thanks, keep my free listing</a>
+    </aside>
     </div>
   </main>
   <script>(function(){function rt(iso){if(!iso)return "";var p=new Date(iso+(String(iso).length<=10?"T12:00:00":""));if(isNaN(p.getTime()))return "";var d=Date.now()-p.getTime();if(d<0)d=0;var n=Math.floor(d/86400000);if(n===0)return "Today";if(n===1)return "1d ago";if(n<30)return n+"d ago";var m=Math.floor(n/30);if(m<12)return m+"mo ago";return Math.floor(m/12)+"y ago";}document.querySelectorAll("[data-posted]").forEach(function(el){el.textContent=rt(el.getAttribute("data-posted"));});})();</script>
   <script src="/config.js?v=20260926m"></script>
-  <script src="/main.js?v=20261224c"></script>
+  <script src="/main.js?v=20261224d"></script>
 </body>
 </html>

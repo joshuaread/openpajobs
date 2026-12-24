@@ -118,6 +118,18 @@
       history.replaceState(history.state, "", u.pathname + u.search + u.hash);
     } catch (e) {}
   }
+  // Featured card snippet: the listing's verified blurb, whitespace collapsed, cut at a word boundary.
+  // Nothing is added; a listing without a blurb gets no snippet.
+  function featuredSnippet(j) {
+    var text = String(j.blurb || "").replace(/\s+/g, " ").trim();
+    if (!text) return "";
+    if (text.length > 180) {
+      var cut = text.slice(0, 180);
+      var sp = cut.lastIndexOf(" ");
+      text = (sp > 80 ? cut.slice(0, sp) : cut).replace(/[,;:.\s]+$/, "") + "…";
+    }
+    return text;
+  }
   function renderJobCard(j) {
     var href = j.id ? "/jobs/" + encodeURIComponent(j.id) + ".html" : (j.url || "#");
     var external = false;
@@ -151,10 +163,25 @@
         '" alt="" /></div>'
       : '<div class="job-mark" aria-hidden="true">' + escapeHtml(initials) + "</div>";
     var salaryHtml = j.salary
-      ? '<div class="job-salary"><span class="job-salary-icon" aria-hidden="true">$</span><span>' +
+      ? '<div class="job-salary' +
+        (featured ? " job-salary-callout" : "") +
+        '"><span class="job-salary-icon" aria-hidden="true">$</span><span>' +
         escapeHtml(j.salary) +
         "</span></div>"
       : "";
+    var snippet = featured ? featuredSnippet(j) : "";
+    var snippetHtml = snippet ? '<p class="job-featured-snippet">' + escapeHtml(snippet) + "</p>" : "";
+    var applyHref = j.applyUrl || j.url || "";
+    var featuredActions =
+      featured && /^https?:\/\//.test(applyHref)
+        ? '<div class="job-featured-actions"><a class="btn btn-primary job-apply-featured" href="' +
+          escapeAttr(applyHref) +
+          '" target="_blank" rel="noopener noreferrer" data-job-id="' +
+          escapeAttr(j.id || "") +
+          '" data-company="' +
+          escapeAttr(j.company || "") +
+          '">Apply now <span aria-hidden="true">→</span></a></div>'
+        : "";
     return (
       '<article class="job' +
       (featured ? " job-featured" : "") +
@@ -169,6 +196,7 @@
       escapeHtml(j.title) +
       "</a></h2>" +
       salaryHtml +
+      snippetHtml +
       '<div class="job-sub">' +
       '<span class="job-sub-item">' +
       ICON_PEOPLE +
@@ -192,6 +220,7 @@
         ? '<span class="job-date">' + ICON_CAL + "<span>" + escapeHtml(when) + "</span></span>"
         : "") +
       "</div>" +
+      featuredActions +
       "</article>"
     );
   }
@@ -382,6 +411,20 @@
         track("sponsor_click", { slot: slot, sponsor: a.getAttribute("data-sponsor"), transport_type: "beacon" });
       } else if (a.classList.contains("sponsor-open")) {
         track("sponsor_cta_click", { slot: slot });
+      }
+      return;
+    }
+    // "Apply now" on a Featured card on the board records apply_click like the job page's apply button.
+    // /feature/ preview pages are an employer sales view, so their Apply buttons are not counted.
+    if (a.classList.contains("job-apply-featured")) {
+      if (!document.querySelector("[data-feature-preview]") && isOutbound(a)) {
+        track("apply_click", {
+          job_id: a.getAttribute("data-job-id"),
+          company: a.getAttribute("data-company"),
+          featured: true,
+          link_location: "featured_card",
+          transport_type: "beacon",
+        });
       }
       return;
     }

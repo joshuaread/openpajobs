@@ -615,37 +615,45 @@ main { flex: 1; }
 }
 
 [data-theme="dark"] .ch-logo img { background: #fff; border-radius: 6px; padding: 3px 6px; }
-/* ---------- Featured roles: own tinted section at the top of the board (Josh, Dec 24, 2026) ----------
+/* ---------- Featured roles: own deep navy band at the top of the board (Josh, Dec 24, 2026) ----------
    Root cause of the invisible Featured styling: styles.css sets .job-featured { border-color }, but
    board-b.css (imported by board.css, loaded after styles.css) re-declares .job { border: 1px solid ... },
    and that shorthand resets border-color. polish.css loads last, so the Featured styles live here.
-   Cards use the board's real class .job.job-featured; main.js wraps Featured cards in .featured-section. */
+   Cards use the board's real class .job.job-featured; main.js wraps Featured cards in .featured-section.
+   v3 (Josh approved Dec 24, 1:16 PM CT): the band is deep navy/slate with gold header accents, and the
+   Featured cards inside are elevated white (light) / slate (dark) cards with a gold border and left bar. */
 :root, [data-theme="light"] {
-  --feat-section-bg: #fffbeb;
-  --feat-section-border: #fcd34d;
-  --feat-card-bg: linear-gradient(180deg, #fffdf5 0%, #fff7d6 100%);
-  --feat-card-border: #d97706;
-  --feat-card-shadow: 0 1px 2px rgba(146, 64, 14, 0.08), 0 8px 24px rgba(217, 119, 6, 0.16);
-  --feat-accent: #92400e;
+  --feat-band-bg: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+  --feat-band-border: #1e293b;
+  --feat-accent: #fbbf24;
+  --feat-card-bg: #ffffff;
+  --feat-card-border: #d9a514;
+  --feat-card-shadow: 0 2px 4px rgba(2, 6, 23, 0.18), 0 12px 28px rgba(2, 6, 23, 0.28);
   --feat-badge-bg: #b45309;
   --feat-badge-ink: #ffffff;
   --feat-muted: #52627a;
+  --feat-pay-bg: #fffbeb;
+  --feat-pay-ink: #92400e;
+  --feat-pay-border: #fcd34d;
 }
 [data-theme="dark"] {
-  --feat-section-bg: #1f1a10;
-  --feat-section-border: rgba(251, 191, 36, 0.38);
-  --feat-card-bg: linear-gradient(180deg, #332b18 0%, #2a2416 100%);
-  --feat-card-border: #f59e0b;
-  --feat-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(245, 158, 11, 0.14);
+  --feat-band-bg: linear-gradient(160deg, #0a0f1a 0%, #131c2b 100%);
+  --feat-band-border: rgba(251, 191, 36, 0.28);
   --feat-accent: #fbbf24;
+  --feat-card-bg: #1c2430;
+  --feat-card-border: #d9a514;
+  --feat-card-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.45);
   --feat-badge-bg: #fbbf24;
   --feat-badge-ink: #1c1917;
   --feat-muted: #b8c2cf;
+  --feat-pay-bg: rgba(251, 191, 36, 0.12);
+  --feat-pay-ink: #fcd34d;
+  --feat-pay-border: rgba(251, 191, 36, 0.4);
 }
 
 .featured-section {
-  background: var(--feat-section-bg);
-  border: 1px solid var(--feat-section-border);
+  background: var(--feat-band-bg);
+  border: 1px solid var(--feat-band-border);
   border-radius: calc(var(--radius-lg, 14px) + 4px);
   padding: 1.1rem 1.15rem 1.2rem;
   margin: 0 0 2rem;
@@ -685,26 +693,70 @@ main { flex: 1; }
 }
 .featured-section .jobs-group { gap: 0.9rem; }
 
-/* Distinct Featured card: warm tinted background, gold accent border and a gold left bar. */
+/* Featured card: elevated card, refined gold border and gold left accent bar. */
 .job.job-featured,
 .job.job-featured:hover {
   background: var(--feat-card-bg);
   border-color: var(--feat-card-border);
   box-shadow: var(--feat-card-shadow), inset 4px 0 0 var(--feat-card-border);
 }
-.job.job-featured { padding-left: calc(1.45rem + 4px); }
+.job.job-featured {
+  padding-left: calc(1.45rem + 4px);
+  align-items: start;
+}
+.job.job-featured .job-mark { align-self: start; }
 .job.job-featured .job-sub,
 .job.job-featured .job-date { color: var(--feat-muted); }
-.job.job-featured .job-aside { border-top-color: var(--feat-section-border); }
+.job.job-featured .job-aside { border-top-color: var(--feat-section-border, var(--line)); }
 .job-badge.is-featured {
   color: var(--feat-badge-ink);
   background: var(--feat-badge-bg);
 }
 .jobs-label.jobs-label-all { margin-top: 0; }
 
+/* Richer Featured card: verified blurb snippet, bold pay callout, direct Apply now button. */
+.job-featured-snippet {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.job.job-featured .job-salary.job-salary-callout {
+  display: inline-flex;
+  margin: 0.55rem 0 0.1rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--feat-pay-border);
+  background: var(--feat-pay-bg);
+  color: var(--feat-pay-ink);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.job-featured-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.job-apply-featured {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
 @media (max-width: 860px) {
   .job.job-featured { padding-left: calc(1.2rem + 4px); }
   .featured-section { padding: 0.95rem 0.8rem 0.9rem; }
+  .job-featured-actions { justify-content: stretch; }
+  .job-apply-featured { width: 100%; }
 }
 @media (max-width: 640px) {
   .job.job-featured { padding-left: calc(1.1rem + 4px); }

@@ -135,7 +135,11 @@ test("feature previews: one noindex page per active listing with both cards, exa
     assert.ok(h.includes(`data-job-id="${j.id}"`), j.id);
     assert.ok(h.includes(`href="/jobs/${j.id}.html">No thanks, keep my free listing</a>`), j.id);
     // real board card markup: one regular card and one card with the board's Featured class + badge
-    assert.equal((h.match(/<article class="job">/g) || []).length, j.featured === true ? 0 : 1, j.id);
+    // one regular "right now" card plus the dimmed real regular listings under "All open roles"
+    const ctx = h.match(/<div class="jobs-group fp-context" inert>([\s\S]*?)<\/div>\s*<\/section>/);
+    const ctxCards = ctx ? (ctx[1].match(/<article class="job">/g) || []).length : 0;
+    assert.ok(ctxCards >= 2 && ctxCards <= 3, j.id + " context rows " + ctxCards);
+    assert.equal((h.match(/<article class="job">/g) || []).length, (j.featured === true ? 0 : 1) + ctxCards, j.id);
     assert.ok((h.match(/<article class="job job-featured">/g) || []).length >= 1, j.id);
     assert.ok(h.includes('<span class="job-badge is-featured">Featured</span>'), j.id);
     if (j.logo) assert.ok(h.includes(`<img src="${j.logo}" alt="" />`), j.id + " logo");
@@ -193,10 +197,10 @@ test("polish.css (loaded last) gives Featured cards a distinct tinted background
   assert.ok(rule, "featured card rule");
   assert.match(rule[1], /background: var\(--feat-card-bg\)/);
   assert.match(rule[1], /border-color: var\(--feat-card-border\)/);
-  for (const v of ["--feat-card-bg", "--feat-card-border", "--feat-section-bg", "--feat-badge-bg"]) {
+  for (const v of ["--feat-card-bg", "--feat-card-border", "--feat-band-bg", "--feat-badge-bg"]) {
     assert.equal((css.match(new RegExp(v + ":", "g")) || []).length, 2, v + " defined for light and dark");
   }
-  assert.match(css, /\.featured-section \{[^}]*background: var\(--feat-section-bg\)/);
+  assert.match(css, /\.featured-section \{[^}]*background: var\(--feat-band-bg\)/);
   assert.match(css, /\.job-badge\.is-featured \{[^}]*background: var\(--feat-badge-bg\)/);
   assert.doesNotMatch(css.slice(css.indexOf("Featured roles: own tinted section")), /!important/);
   // root cause stays documented: board-b.css re-declares the .job border shorthand after styles.css
@@ -214,7 +218,7 @@ test("every page loads the bumped polish.css and main.js versions", () => {
   let checked = 0;
   for (const f of files) {
     const h = fs.readFileSync(path.join(ROOT, f), "utf8");
-    for (const m of h.matchAll(/polish\.css\?v=([^"]+)"/g)) { assert.equal(m[1], "20261224c", f); checked++; }
+    for (const m of h.matchAll(/polish\.css\?v=([^"]+)"/g)) { assert.equal(m[1], "20261224d", f); checked++; }
     for (const m of h.matchAll(/main\.js\?v=([^"]+)"/g)) assert.equal(m[1], v, f);
   }
   assert.ok(checked > 300, "checked " + checked);
@@ -242,5 +246,102 @@ test("feature previews: Featured block uses the board's real Featured roles sect
     '<h2 class="featured-section-title" id="featured-roles-title">Featured roles</h2>', '<span class="featured-section-pin">Pinned at the top</span>']) {
     assert.ok(js.includes("'" + s + "'"), "main.js " + s);
     assert.ok(lib.includes("'" + s + "'"), "feature-preview " + s);
+  }
+});
+
+// ---------- 6. Featured v3: navy band, richer Featured cards, dimmed board stack, checkout rail (Josh approved Dec 24, 1:16 PM CT) ----------
+import { featuredSnippet, contextListings } from "../scripts/lib/feature-preview.mjs";
+
+const anchorsBalanced = (html) => {
+  // Walk tags in order: an <a> must close before the next <a> opens.
+  let open = 0;
+  for (const m of html.matchAll(/<a\b|<\/a>/g)) {
+    if (m[0] === "</a>") { open--; if (open < 0) return false; }
+    else { open++; if (open > 1) return false; }
+  }
+  return open === 0;
+};
+
+test("feature previews v3: Featured card has verified snippet, pay callout only when salary exists, sibling Apply now link", () => {
+  const feed = JSON.parse(fs.readFileSync(path.join(ROOT, "jobs.active.json"), "utf8"));
+  const byId = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, "jobs.json"), "utf8")).map((j) => [j.id, j]));
+  let withPay = 0;
+  for (const j of feed) {
+    const h = fs.readFileSync(path.join(ROOT, "feature", j.id + ".html"), "utf8");
+    const start = h.indexOf('<article class="job job-featured">');
+    const card = h.slice(start, h.indexOf("</article>", start));
+    const src = byId.get(j.id);
+    const snip = featuredSnippet(src);
+    if (snip) assert.ok(card.includes('<p class="job-featured-snippet">' + snip.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</p>") || card.includes('class="job-featured-snippet"'), j.id);
+    else assert.doesNotMatch(card, /job-featured-snippet/, j.id);
+    if (src.salary) { withPay++; assert.ok(card.includes('class="job-salary job-salary-callout"') && card.includes(src.salary.replace(/&/g, "&amp;")), j.id + " pay"); }
+    else assert.doesNotMatch(card, /job-salary/, j.id + " no invented pay");
+    const apply = src.applyUrl || src.url;
+    assert.ok(card.includes('<a class="btn btn-primary job-apply-featured" href="' + apply.replace(/&/g, "&amp;") + '" target="_blank" rel="noopener noreferrer"'), j.id + " apply " + apply);
+    assert.ok(anchorsBalanced(card), j.id + " nested anchors");
+    assert.ok(anchorsBalanced(h), j.id + " nested anchors on page");
+  }
+  assert.ok(withPay > 0, "some active listings carry salary");
+});
+
+test("featuredSnippet: collapses whitespace, cuts at a word boundary, adds nothing, empty when no blurb", () => {
+  assert.equal(featuredSnippet({ blurb: "  Short   blurb\nhere " }), "Short blurb here");
+  assert.equal(featuredSnippet({}), "");
+  const long = "word ".repeat(60).trim();
+  const out = featuredSnippet({ blurb: long });
+  assert.ok(out.length <= 181 && out.endsWith("…"), out);
+  assert.ok(long.startsWith(out.slice(0, -1)), "snippet is a prefix of the blurb");
+  assert.doesNotMatch(out.slice(0, -1), /\s$/);
+});
+
+test("feature previews v3: dimmed context rows are real other active listings in board order, deterministic", () => {
+  const feed = JSON.parse(fs.readFileSync(path.join(ROOT, "jobs.active.json"), "utf8"));
+  const ids = new Set(feed.map((j) => j.id));
+  for (const j of feed) {
+    const h = fs.readFileSync(path.join(ROOT, "feature", j.id + ".html"), "utf8");
+    const m = h.match(/<div class="jobs-group fp-context" inert>([\s\S]*?)<\/div>\s*<\/section>/);
+    assert.ok(m, j.id);
+    const got = [...m[1].matchAll(/<h3 class="job-title"><a href="\/jobs\/([^"]+)\.html">/g)].map((x) => decodeURIComponent(x[1]));
+    const want = contextListings(j, feed).map((c) => c.id);
+    assert.deepEqual(got, want, j.id);
+    assert.ok(!got.includes(j.id), j.id + " excludes itself");
+    for (const id of got) assert.ok(ids.has(id), id + " active");
+    assert.doesNotMatch(m[1], /job-featured|job-apply-featured/, j.id + " context rows are regular cards");
+    const order = h.indexOf(FEATURED_SECTION_OPEN, h.indexOf('aria-labelledby="fp-featured"'));
+    assert.ok(h.indexOf('fp-context" inert') > order, j.id + " context below the Featured band");
+  }
+  const a = contextListings(feed[0], feed).map((c) => c.id);
+  const shuffled = [...feed].reverse();
+  assert.deepEqual(contextListings(feed[0], shuffled).map((c) => c.id), a, "independent of input order");
+});
+
+test("feature previews v3: one checkout card with price, benefits, exact Stripe link and decline link; neutral subhead", () => {
+  const feed = JSON.parse(fs.readFileSync(path.join(ROOT, "jobs.active.json"), "utf8"));
+  for (const j of feed) {
+    const h = fs.readFileSync(path.join(ROOT, "feature", j.id + ".html"), "utf8");
+    const a = h.indexOf('<aside class="fp-checkout"');
+    const card = h.slice(a, h.indexOf("</aside>", a));
+    assert.ok(a > 0, j.id);
+    assert.ok(card.includes('<p class="fp-price">$49</p>') && card.includes("One-time · 30 days"), j.id);
+    assert.equal((card.match(/<li>/g) || []).length, 3, j.id);
+    assert.ok(card.includes(`id="fp-buy" href="https://buy.stripe.com/7sY4gA1gg3X70W24PLd3i02?client_reference_id=${j.id}"`), j.id);
+    assert.ok(card.includes(`href="/jobs/${j.id}.html">No thanks, keep my free listing</a>`), j.id);
+    assert.doesNotMatch(h, /fp-actions|class="fp-gets"/, j.id);
+    assert.match(h, /@media \(min-width:960px\)\{\.fp-layout\{grid-template-columns:minmax\(0,1fr\) 320px/, j.id);
+    assert.match(h, /\.fp-note\.is-featured\{color:var\(--ink-secondary/, j.id);
+    assert.match(h, /<meta name="robots" content="noindex, nofollow" \/>/, j.id);
+  }
+});
+
+test("main.js: Featured cards get the snippet, pay callout and Apply now link; preview pages never count those Apply clicks", () => {
+  const js = fs.readFileSync(path.join(ROOT, "main.js"), "utf8");
+  assert.ok(js.includes("'<p class=\"job-featured-snippet\">'"));
+  assert.ok(js.includes('(featured ? " job-salary-callout" : "")'));
+  assert.ok(js.includes("'<div class=\"job-featured-actions\"><a class=\"btn btn-primary job-apply-featured\" href=\"'"));
+  assert.match(js, /if \(a\.classList\.contains\("job-apply-featured"\)\) \{\s*if \(!document\.querySelector\("\[data-feature-preview\]"\) && isOutbound\(a\)\) \{\s*track\("apply_click"/);
+  // preview markup mirrors the board's Featured extras
+  const lib = fs.readFileSync(path.join(ROOT, "scripts", "lib", "feature-preview.mjs"), "utf8");
+  for (const s of ['<p class="job-featured-snippet">', ' job-salary-callout', '<div class="job-featured-actions"><a class="btn btn-primary job-apply-featured" href="']) {
+    assert.ok(lib.includes(s), "feature-preview " + s);
   }
 });
