@@ -621,14 +621,17 @@ main { flex: 1; }
    and that shorthand resets border-color. polish.css loads last, so the Featured styles live here.
    Cards use the board's real class .job.job-featured; main.js wraps Featured cards in .featured-section.
    v3 (Josh approved Dec 24, 1:16 PM CT): the band is deep navy/slate with gold header accents, and the
-   Featured cards inside are elevated white (light) / slate (dark) cards with a gold border and left bar. */
+   Featured cards inside are elevated white (light) / slate (dark) cards with a gold border and left bar.
+   v4 (Josh, Dec 24, 1:30 PM CT: "Any chance you could make the background a soft gold or a soft navy?"):
+   the band is soft navy with deep navy header text and a gold star; the Featured card has a soft gold tint. */
 :root, [data-theme="light"] {
-  --feat-band-bg: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
-  --feat-band-border: #1e293b;
-  --feat-accent: #fbbf24;
-  --feat-card-bg: #ffffff;
+  --feat-band-bg: linear-gradient(160deg, #eef3fb 0%, #e6eef9 100%);
+  --feat-band-border: #cbd8ee;
+  --feat-accent: #1e3a5f;
+  --feat-star: #b45309;
+  --feat-card-bg: linear-gradient(180deg, #fffdf6 0%, #fefcf3 100%);
   --feat-card-border: #d9a514;
-  --feat-card-shadow: 0 2px 4px rgba(2, 6, 23, 0.18), 0 12px 28px rgba(2, 6, 23, 0.28);
+  --feat-card-shadow: 0 1px 2px rgba(30, 58, 95, 0.06), 0 8px 22px rgba(30, 58, 95, 0.10);
   --feat-badge-bg: #b45309;
   --feat-badge-ink: #ffffff;
   --feat-muted: #52627a;
@@ -637,10 +640,11 @@ main { flex: 1; }
   --feat-pay-border: #fcd34d;
 }
 [data-theme="dark"] {
-  --feat-band-bg: linear-gradient(160deg, #0a0f1a 0%, #131c2b 100%);
-  --feat-band-border: rgba(251, 191, 36, 0.28);
+  --feat-band-bg: linear-gradient(160deg, #162033 0%, #1b2840 100%);
+  --feat-band-border: #2e4266;
   --feat-accent: #fbbf24;
-  --feat-card-bg: #1c2430;
+  --feat-star: #fbbf24;
+  --feat-card-bg: linear-gradient(180deg, #23242a 0%, #1e2430 100%);
   --feat-card-border: #d9a514;
   --feat-card-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.45);
   --feat-badge-bg: #fbbf24;
@@ -682,7 +686,7 @@ main { flex: 1; }
   width: 0.95rem;
   height: 0.95rem;
   flex: none;
-  background: currentColor;
+  background: var(--feat-star);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
 }

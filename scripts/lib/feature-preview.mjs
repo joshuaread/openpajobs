@@ -190,7 +190,7 @@ export function renderFeaturePreview(job, now = new Date(), regularCount = null,
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css?v=20260926m" />
   <link rel="stylesheet" href="/board.css?v=20260926m" />
-  <link rel="stylesheet" href="/polish.css?v=20261224d" />
+  <link rel="stylesheet" href="/polish.css?v=20261224e" />
   <style>${PAGE_CSS}</style>
 </head>
 <body>

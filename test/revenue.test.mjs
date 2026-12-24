@@ -218,7 +218,7 @@ test("every page loads the bumped polish.css and main.js versions", () => {
   let checked = 0;
   for (const f of files) {
     const h = fs.readFileSync(path.join(ROOT, f), "utf8");
-    for (const m of h.matchAll(/polish\.css\?v=([^"]+)"/g)) { assert.equal(m[1], "20261224d", f); checked++; }
+    for (const m of h.matchAll(/polish\.css\?v=([^"]+)"/g)) { assert.equal(m[1], "20261224e", f); checked++; }
     for (const m of h.matchAll(/main\.js\?v=([^"]+)"/g)) assert.equal(m[1], v, f);
   }
   assert.ok(checked > 300, "checked " + checked);
