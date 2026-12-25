@@ -1,7 +1,7 @@
 {
   "buildDate": "2026-12-25",
   "total": 226,
-  "active": 184,
+  "active": 185,
   "droppedExpired": [
     "founding-placeholder",
     "metro-apprentice",
@@ -35,7 +35,6 @@
     "metro-pa-claims-support-rep-entry-level-nc",
     "gavnat-licensed-public-adjuster-or-license-candidate",
     "metro-remote-claims-representative-part-full-time-630810",
-    "allied-claims-operations-manager-systems-ai",
     "metro-remote-claims-rep-630810-ri",
     "metro-remote-claims-rep-613829-wi",
     "homeland-pa-apprentice-fl-nj",
@@ -88,6 +87,7 @@
     "metro-nj-claims-representative-610527",
     "tiger-adjusters-public-adjuster-dayton-oh",
     "ifile-claims-public-adjuster-fl-tx-pa",
+    "allied-claims-operations-manager-systems-ai",
     "metro-claims-rep-618275-ct",
     "metro-pa-trainee-596930-mo",
     "rockwall-licensed-pa-austin-tx",
@@ -376,6 +376,7 @@
     "metro-nj-claims-representative-610527": "ok",
     "tiger-adjusters-public-adjuster-dayton-oh": "ok",
     "ifile-claims-public-adjuster-fl-tx-pa": "ok",
+    "allied-claims-operations-manager-systems-ai": "ok",
     "metro-claims-rep-618275-ct": "ok",
     "metro-pa-trainee-596930-mo": "ok",
     "rockwall-licensed-pa-austin-tx": "ok",
@@ -531,7 +532,6 @@
     "metro-pa-claims-support-rep-entry-level-nc",
     "gavnat-licensed-public-adjuster-or-license-candidate",
     "metro-remote-claims-representative-part-full-time-630810",
-    "allied-claims-operations-manager-systems-ai",
     "metro-remote-claims-rep-630810-ri",
     "metro-remote-claims-rep-613829-wi",
     "homeland-pa-apprentice-fl-nj",
@@ -543,7 +543,7 @@
     "allied-talent-acquisition-specialist"
   ],
   "sponsorStats": {
-    "listings": 184,
+    "listings": 185,
     "firms": 44,
     "remote": 48,
     "florida": 22,
@@ -556,7 +556,7 @@
     },
     {
       "url": "/jobs/california/",
-      "listings": 8
+      "listings": 9
     },
     {
       "url": "/jobs/colorado/",
@@ -671,11 +671,11 @@
       "listings": 48
     }
   ],
-  "featurePreviews": 184,
+  "featurePreviews": 185,
   "locationOptions": [
     "remote:48",
     "AZ:2",
-    "CA:8",
+    "CA:9",
     "CO:12",
     "FL:22",
     "GA:4",
@@ -704,5 +704,5 @@
     "WV:5",
     "WI:3"
   ],
-  "sitemapUrls": 243
+  "sitemapUrls": 244
 }

@@ -1543,6 +1543,35 @@
     ]
   },
   {
+    "id": "allied-claims-operations-manager-systems-ai",
+    "title": "Claims Operations Manager (Systems & AI)",
+    "company": "Allied Public Adjusters",
+    "location": "Los Angeles, CA",
+    "type": "Claims rep",
+    "posted": "2026-10-22",
+    "tags": [
+      "california",
+      "operations",
+      "full-time",
+      "technology"
+    ],
+    "url": "https://job-boards.greenhouse.io/alliedpublicadjusters/jobs/4464736009",
+    "applyUrl": "https://job-boards.greenhouse.io/alliedpublicadjusters/jobs/4464736009",
+    "sourceUrl": "https://job-boards.greenhouse.io/alliedpublicadjusters/jobs/4464736009",
+    "blurb": "Own the workflows, in-house claims platform, dashboards, and AI tools behind a policyholder-side claims team in Los Angeles.",
+    "description": [
+      "Allied Public Adjusters has represented policyholders on property losses since 1997 and is reorganizing its claims team into pods of adjusters, estimators, and attorneys working to one standard.",
+      "This manager connects the claims team and its technology: designing every workflow a claim moves through, from client onboarding to settlement, and configuring stages, handoffs, triggers, and SLA timers in Allied's in-house claims platform.",
+      "The role also builds the reporting, audits, and AI tools the team uses, and turns stakeholder requests into defined builds or backlog items. Apply on Greenhouse."
+    ],
+    "validThrough": "2027-01-16",
+    "updated": "2026-12-25",
+    "logo": "/logos/companies/allied-public-adjusters.png",
+    "locs": [
+      "CA"
+    ]
+  },
+  {
     "id": "metro-claims-rep-618275-ct",
     "title": "Claims Rep – Connecticut (Remote)",
     "company": "Metro Public Adjustment",
