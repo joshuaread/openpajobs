@@ -1,7 +1,7 @@
 {
   "buildDate": "2026-12-31",
-  "total": 226,
-  "active": 185,
+  "total": 230,
+  "active": 189,
   "droppedExpired": [
     "founding-placeholder",
     "metro-apprentice",
@@ -203,7 +203,11 @@
     "true-view-commercial-sales-account-executive-dallas-tx",
     "shoreline-pa-producing-public-adjuster-florida",
     "gavnat-sales-public-adjuster-colorado",
-    "gavnat-client-relations-account-executive-colorado"
+    "gavnat-client-relations-account-executive-colorado",
+    "metro-4571707009-field-adjuster",
+    "metro-4571710009-recruiter-trainer",
+    "metro-4571595009-claim-helper-cincinnati",
+    "metro-4571570009-claim-helper-georgia"
   ],
   "jsonLdSkipped": {
     "noble-field-pa-sales": "jsonld:false on record",
@@ -492,7 +496,11 @@
     "true-view-commercial-sales-account-executive-dallas-tx": "ok",
     "shoreline-pa-producing-public-adjuster-florida": "ok",
     "gavnat-sales-public-adjuster-colorado": "ok",
-    "gavnat-client-relations-account-executive-colorado": "ok"
+    "gavnat-client-relations-account-executive-colorado": "ok",
+    "metro-4571707009-field-adjuster": "ok",
+    "metro-4571710009-recruiter-trainer": "ok",
+    "metro-4571595009-claim-helper-cincinnati": "ok",
+    "metro-4571570009-claim-helper-georgia": "ok"
   },
   "removedPages": [],
   "featuredNow": [],
@@ -543,9 +551,9 @@
     "allied-talent-acquisition-specialist"
   ],
   "sponsorStats": {
-    "listings": 185,
+    "listings": 189,
     "firms": 44,
-    "remote": 48,
+    "remote": 49,
     "florida": 22,
     "texas": 17
   },
@@ -563,12 +571,16 @@
       "listings": 12
     },
     {
+      "url": "/jobs/district-of-columbia/",
+      "listings": 2
+    },
+    {
       "url": "/jobs/florida/",
       "listings": 22
     },
     {
       "url": "/jobs/georgia/",
-      "listings": 4
+      "listings": 7
     },
     {
       "url": "/jobs/idaho/",
@@ -588,7 +600,7 @@
     },
     {
       "url": "/jobs/maryland/",
-      "listings": 7
+      "listings": 9
     },
     {
       "url": "/jobs/minnesota/",
@@ -620,7 +632,7 @@
     },
     {
       "url": "/jobs/ohio/",
-      "listings": 6
+      "listings": 7
     },
     {
       "url": "/jobs/oklahoma/",
@@ -632,7 +644,7 @@
     },
     {
       "url": "/jobs/pennsylvania/",
-      "listings": 30
+      "listings": 32
     },
     {
       "url": "/jobs/south-carolina/",
@@ -668,22 +680,23 @@
     },
     {
       "url": "/jobs/remote/",
-      "listings": 48
+      "listings": 49
     }
   ],
-  "featurePreviews": 185,
+  "featurePreviews": 189,
   "locationOptions": [
-    "remote:48",
+    "remote:49",
     "AZ:2",
     "CA:9",
     "CO:12",
+    "DC:2",
     "FL:22",
-    "GA:4",
+    "GA:7",
     "ID:1",
     "IN:2",
     "KY:1",
     "LA:1",
-    "MD:7",
+    "MD:9",
     "MN:1",
     "MO:1",
     "NV:1",
@@ -691,10 +704,10 @@
     "NY:18",
     "NC:4",
     "ND:1",
-    "OH:6",
+    "OH:7",
     "OK:1",
     "OR:1",
-    "PA:30",
+    "PA:32",
     "SC:6",
     "SD:2",
     "TN:1",
@@ -704,5 +717,5 @@
     "WV:5",
     "WI:3"
   ],
-  "sitemapUrls": 244
+  "sitemapUrls": 249
 }
